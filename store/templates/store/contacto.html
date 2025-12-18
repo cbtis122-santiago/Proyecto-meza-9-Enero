@@ -1,0 +1,102 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Contacto - ASICS Store{% endblock %}
+
+{% block content %}
+<style>
+    .contacto {
+        padding: 2rem 0;
+    }
+    .contacto h1 {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    .contacto-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+    @media (max-width: 768px) {
+        .contacto-container {
+            grid-template-columns: 1fr;
+        }
+    }
+    .info-contacto, .formulario-contacto {
+        background-color: #fff;
+        border-radius: 8px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .info-contacto h2, .formulario-contacto h2 {
+        margin-bottom: 1rem;
+        color: #000;
+    }
+    .info-contacto p {
+        margin-bottom: 0.5rem;
+    }
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: bold;
+    }
+    .form-group input, .form-group textarea {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    .btn {
+        display: inline-block;
+        background-color: #000;
+        color: #fff;
+        padding: 0.75rem 1.5rem;
+        border-radius: 4px;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+    }
+    .btn:hover {
+        background-color: #333;
+    }
+</style>
+
+<div class="contacto">
+    <h1>Contacto</h1>
+    
+    <div class="contacto-container">
+        <div class="info-contacto">
+            <h2>Información de Contacto</h2>
+            <p><strong>Dirección:</strong> Av. Deportiva 123, Ciudad Deportiva, México</p>
+            <p><strong>Teléfono:</strong> +52 123 456 7890</p>
+            <p><strong>Email:</strong> info@asicsstore.com</p>
+            <p><strong>Horario de Atención:</strong> Lunes a Viernes de 9:00 a 18:00 hrs</p>
+            
+            <h2>Sobre ASICS</h2>
+            <p>ASICS es una marca comprometida con el deporte y la vida sana. Para más información, visita <a href="https://www.asics.com" target="_blank">www.asics.com</a></p>
+        </div>
+        
+        <div class="formulario-contacto">
+            <h2>Envíanos un Mensaje</h2>
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje:</label>
+                    <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn">Enviar Mensaje</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

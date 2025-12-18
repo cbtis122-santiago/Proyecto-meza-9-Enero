@@ -1,0 +1,23 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Registro - Tienda ASICS{% endblock %}
+
+{% block content %}
+<style>
+    .auth-form {
+        max-width: 400px;
+        margin: 2rem auto;
+        padding: 2rem;
+        border: 1px solid #ccc;
+    }
+</style>
+
+<div class="auth-form">
+    <h2>Crear una Cuenta</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" style="width: 100%; padding: 10px; background-color: #002d72; color: white; border: none;">Registrarse</button>
+    </form>
+</div>
+{% endblock %}

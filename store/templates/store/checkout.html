@@ -1,0 +1,164 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Checkout - ASICS Store{% endblock %}
+
+{% block content %}
+<style>
+    .checkout-container {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+    }
+    @media (max-width: 768px) {
+        .checkout-container {
+            grid-template-columns: 1fr;
+        }
+    }
+    .checkout-form {
+        background-color: #fff;
+        border-radius: 8px;
+        padding: 1rem;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .checkout-resumen {
+        background-color: #fff;
+        border-radius: 8px;
+        padding: 1rem;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        height: fit-content;
+    }
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: bold;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    .resumen-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #eee;
+    }
+    .resumen-total {
+        font-size: 1.5rem;
+        font-weight: bold;
+        border-top: 2px solid #000;
+        padding-top: 1rem;
+        margin-top: 1rem;
+    }
+    .btn {
+        display: inline-block;
+        background-color: #000;
+        color: #fff;
+        padding: 0.75rem 1.5rem;
+        border-radius: 4px;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        text-align: center;
+        margin-top: 1rem;
+    }
+    .btn:hover {
+        background-color: #333;
+    }
+</style>
+
+<h1>Finalizar Compra</h1>
+
+<div class="checkout-container">
+    <div class="checkout-form">
+        <form method="post">
+            {% csrf_token %}
+            <h2>Información de Envío</h2>
+            <div class="form-group">
+                <label for="id_direccion_envio">Dirección de Envío:</label>
+                {{ form.direccion_envio }}
+            </div>
+            
+            <h2>Información de Pago</h2>
+            <div class="form-group">
+                <label for="id_metodo_pago">Método de Pago:</label>
+                {{ form.metodo_pago }}
+            </div>
+            
+            <div id="tarjeta-info" style="display: none;">
+                <div class="form-group">
+                    <label for="id_banco">Banco:</label>
+                    {{ form.banco }}
+                </div>
+                <div class="form-group">
+                    <label for="id_nombre_titular">Nombre del Titular:</label>
+                    {{ form.nombre_titular }}
+                </div>
+                <div class="form-group">
+                    <label for="id_numero_tarjeta">Número de Tarjeta:</label>
+                    {{ form.numero_tarjeta }}
+                </div>
+                <div class="form-group">
+                    <label for="id_cvv">CVV:</label>
+                    {{ form.cvv }}
+                </div>
+                <div class="form-group">
+                    <label for="id_fecha_expiracion">Fecha de Expiración (MM/AAAA):</label>
+                    {{ form.fecha_expiracion }}
+                </div>
+            </div>
+            
+            <button type="submit" class="btn">Confirmar Compra</button>
+        </form>
+    </div>
+    
+    <div class="checkout-resumen">
+        <h2>Resumen de la Compra</h2>
+        {% for item in productos %}
+        <div class="resumen-item">
+            <div>
+                <strong>{{ item.producto.nombre }}</strong>
+                <p>{{ item.cantidad }} x ${{ item.producto.precio }}</p>
+            </div>
+            <div>${{ item.subtotal }}</div>
+        </div>
+        {% endfor %}
+        
+        <div class="resumen-item">
+            <span>Subtotal:</span>
+            <span>${{ total }}</span>
+        </div>
+        <div class="resumen-item">
+            <span>IVA (16%):</span>
+            <span>${{ iva }}</span>
+        </div>
+        <div class="resumen-item resumen-total">
+            <span>Total:</span>
+            <span>${{ total_con_iva }}</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Mostrar/ocultar campos de tarjeta según método de pago
+    const metodoPago = document.querySelector('#id_metodo_pago');
+    const tarjetaInfo = document.getElementById('tarjeta-info');
+    
+    function toggleTarjetaInfo() {
+        if (metodoPago.value === 'tarjeta') {
+            tarjetaInfo.style.display = 'block';
+        } else {
+            tarjetaInfo.style.display = 'none';
+        }
+    }
+    
+    metodoPago.addEventListener('change', toggleTarjetaInfo);
+    toggleTarjetaInfo(); // Ejecutar al cargar
+</script>
+{% endblock %}
