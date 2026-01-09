@@ -1,75 +1,123 @@
 {% extends 'store/base.html' %}
 
-{% block title %}Sobre Nosotros - ASICS Store{% endblock %}
-
-{% block content %}
+{% block extra_css %}
 <style>
-    .sobre-nosotros {
-        padding: 2rem 0;
-    }
-    .sobre-nosotros h1 {
+    .about-header {
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1517809915527-4a8c2b3921b4?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+        color: white;
+        padding: 80px 20px;
         text-align: center;
-        margin-bottom: 2rem;
     }
-    .sobre-nosotros p {
-        line-height: 1.6;
-        margin-bottom: 1rem;
-        text-align: justify;
+    .about-header h1 {
+        font-size: 3.5rem;
+        font-weight: 900;
     }
-    .mision-vision {
+
+    .about-content {
+        padding: 60px 0;
+        line-height: 1.8;
+        font-size: 1.1rem;
+    }
+
+    .about-content .mission-vision {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2rem;
-        margin: 2rem 0;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        margin-bottom: 50px;
     }
-    @media (max-width: 768px) {
-        .mision-vision {
+
+    .about-content h2 {
+        font-size: 2.5rem;
+        color: #000000;
+        margin-bottom: 20px;
+        border-bottom: 3px solid #FF0000;
+        padding-bottom: 10px;
+        display: inline-block;
+    }
+
+    .timeline {
+        margin-top: 50px;
+    }
+
+    .timeline-item {
+        display: flex;
+        margin-bottom: 40px;
+    }
+
+    .timeline-year {
+        background-color: #000000;
+        color: white;
+        font-weight: bold;
+        padding: 10px 20px;
+        border-radius: 5px;
+        margin-right: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: fit-content;
+    }
+
+    .timeline-content h4 {
+        margin: 0 0 10px 0;
+        font-size: 1.4rem;
+        color: #FF0000;
+    }
+
+    @media(max-width: 768px) {
+        .about-content .mission-vision {
             grid-template-columns: 1fr;
         }
     }
-    .card {
-        background-color: #fff;
-        border-radius: 8px;
-        padding: 1.5rem;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-    .card h2 {
-        color: #000;
-        margin-bottom: 1rem;
-        text-align: center;
-    }
-</style>
 
-<div class="sobre-nosotros">
-    <h1>Sobre ASICS</h1>
-    
-    <div class="card">
-        <p>ASICS es una empresa japonesa dedicada a la fabricación de calzado y ropa deportiva. El nombre ASICS es un acrónimo de la frase latina "Anima Sana In Corpore Sano", que significa "Una mente sana en un cuerpo sano". Fundada en 1949 por Kihachiro Onitsuka, la compañía se ha comprometido a ayudar a las personas a lograr una vida saludable y feliz a través del deporte.</p>
-        
-        <p>En ASICS Store, somos distribuidores oficiales de la marca en México. Ofrecemos una amplia gama de productos diseñados para corredores, atletas y cualquier persona que busque comodidad y rendimiento en su calzado y ropa deportiva.</p>
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="about-section">
+    <div class="about-header">
+        <h1>Anima Sana In Corpore Sano</h1>
     </div>
-    
-    <div class="mision-vision">
-        <div class="card">
-            <h2>Misión</h2>
-            <p>Proporcionar productos deportivos de la más alta calidad que contribuyan a la salud y el bienestar de nuestros clientes, inspirándolos a superar sus límites personales.</p>
+
+    <div class="container about-content">
+        <div class="mission-vision">
+            <div>
+                <h2>Nuestra Misión</h2>
+                <p>
+                    Nuestra misión es ser la marca número uno para los entusiastas del deporte. Para lograrlo, nos comprometemos a seguir creando el mejor producto, esforzándonos por desarrollar nuestros avances tecnológicos y superando los límites de lo que el cuerpo puede lograr. Queremos inspirar a las personas a vivir una vida sana y activa, proporcionando el equipo que necesitan para alcanzar sus metas.
+                </p>
+            </div>
+            <div>
+                <h2>Nuestra Visión</h2>
+                <p>
+                    Visualizamos un mundo donde el deporte y el movimiento sean una parte integral de la vida de todos, promoviendo el bienestar físico y mental. ASICS se esfuerza por ser un catalizador en este movimiento global, innovando constantemente y creando productos que no solo mejoran el rendimiento, sino que también inspiran confianza y alegría en cada paso, salto y carrera.
+                </p>
+            </div>
         </div>
-        
-        <div class="card">
-            <h2>Visión</h2>
-            <p>Ser la tienda de referencia en calzado y ropa deportiva en México, reconocida por nuestra calidad, innovación y compromiso con el deporte y la vida sana.</p>
+
+        <div class="timeline">
+            <h2>Nuestra Historia</h2>
+            <div class="timeline-item">
+                <div class="timeline-year">1949</div>
+                <div class="timeline-content">
+                    <h4>Nacimiento de Onitsuka Co.</h4>
+                    <p>Kihachiro Onitsuka funda la empresa en Kobe, Japón, con la misión de promover la salud juvenil a través del deporte.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1977</div>
+                <div class="timeline-content">
+                    <h4>Nace ASICS</h4>
+                    <p>Onitsuka Co., Ltd. se fusiona con GTO Co., Ltd. y JELENK Co., Ltd., adoptando el nombre ASICS, un acrónimo de la frase latina "Anima Sana In Corpore Sano".</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1986</div>
+                <div class="timeline-content">
+                    <h4>La Revolución del GEL™</h4>
+                    <p>ASICS introduce la tecnología GEL™, un material a base de silicona que absorbe los impactos, revolucionando la industria del calzado deportivo para siempre.</p>
+                </div>
+            </div>
         </div>
-    </div>
-    
-    <div class="card">
-        <h2>Contacto</h2>
-        <p>Para más información sobre ASICS, puedes visitar el sitio web oficial: <a href="https://www.asics.com" target="_blank">www.asics.com</a></p>
-        <p>O contáctanos directamente en nuestra tienda:</p>
-        <ul>
-            <li>Email: info@asicsstore.com</li>
-            <li>Teléfono: +52 123 456 7890</li>
-            <li>Dirección: Av. Deportiva 123, Ciudad Deportiva</li>
-        </ul>
     </div>
 </div>
 {% endblock %}

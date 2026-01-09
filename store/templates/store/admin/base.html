@@ -5,235 +5,239 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Panel Admin - ASICS Store{% endblock %}</title>
     <style>
-        /* ===== ESTILOS GENERALES PARA PANEL ADMIN ===== */
+        /* ESTILOS COMPLETOS PARA PANEL ADMIN */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f5f7fa;
+            background: #f8f9fa;
             color: #333;
-        }
-        
-        .admin-container {
             display: flex;
             min-height: 100vh;
         }
         
-        /* ===== SIDEBAR ===== */
+        /* SIDEBAR */
         .admin-sidebar {
             width: 250px;
-            background: linear-gradient(180deg, #2c3e50 0%, #1a252f 100%);
+            background: linear-gradient(180deg, #1a1a1a 0%, #000000 100%);
             color: white;
             position: fixed;
             height: 100vh;
             overflow-y: auto;
-            box-shadow: 3px 0 10px rgba(0,0,0,0.1);
+            box-shadow: 3px 0 15px rgba(0,0,0,0.2);
+            z-index: 1000;
         }
         
         .sidebar-header {
-            padding: 2rem 1.5rem;
+            padding: 25px 20px;
             text-align: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid #333;
         }
         
-        .sidebar-header h1 {
+        .sidebar-header h2 {
             color: white;
             font-size: 1.5rem;
-            margin-bottom: 0.5rem;
+            margin-bottom: 5px;
+            font-weight: 600;
         }
         
         .sidebar-header p {
-            color: #bdc3c7;
+            color: #aaa;
             font-size: 0.9rem;
         }
         
-        /* ===== MENÚ DEL SIDEBAR ===== */
-        .admin-nav {
-            padding: 1.5rem 0;
+        /* MENÚ SIDEBAR */
+        .admin-menu {
+            padding: 20px 0;
         }
         
-        .nav-item {
-            margin: 0;
+        .menu-item {
+            list-style: none;
         }
         
-        .nav-link {
+        .menu-link {
             display: flex;
             align-items: center;
-            color: #bdc3c7;
-            padding: 0.9rem 1.5rem;
+            color: #ddd;
+            padding: 12px 20px;
             text-decoration: none;
-            transition: all 0.3s;
+            transition: all 0.3s ease;
             border-left: 4px solid transparent;
         }
         
-        .nav-link:hover {
+        .menu-link:hover {
             background: rgba(255,255,255,0.1);
             color: white;
-            border-left: 4px solid #e74c3c;
+            border-left: 4px solid #ff0000;
         }
         
-        .nav-link.active {
-            background: rgba(231, 76, 60, 0.2);
+        .menu-link.active {
+            background: rgba(255,0,0,0.1);
             color: white;
-            border-left: 4px solid #e74c3c;
+            border-left: 4px solid #ff0000;
         }
         
-        .nav-link i {
-            width: 20px;
-            margin-right: 10px;
+        .menu-link i {
+            width: 24px;
+            margin-right: 12px;
             text-align: center;
         }
         
-        /* ===== CONTENIDO PRINCIPAL ===== */
-        .admin-content {
+        /* CONTENIDO PRINCIPAL */
+        .admin-main {
             flex: 1;
             margin-left: 250px;
-            padding: 2rem;
+            padding: 20px;
+            min-height: 100vh;
         }
         
         .admin-header {
             background: white;
             border-radius: 10px;
-            padding: 1.5rem 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
         
         .admin-header h1 {
-            color: #2c3e50;
+            color: #222;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .admin-header p {
+            color: #666;
             margin: 0;
         }
         
-        .admin-header .lead {
-            color: #7f8c8d;
-            margin: 0.5rem 0 0 0;
-        }
-        
-        /* ===== CONTENIDO DE TABLAS ===== */
+        /* TARJETAS */
         .admin-card {
             background: white;
             border-radius: 10px;
-            padding: 1.5rem;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            margin-bottom: 1.5rem;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
         
+        /* TABLAS */
         .admin-table {
             width: 100%;
-            border-collapse: collapse;
             background: white;
             border-radius: 8px;
             overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
         }
         
         .admin-table thead {
-            background: linear-gradient(135deg, #3498db, #2980b9);
+            background: linear-gradient(135deg, #222, #000);
         }
         
         .admin-table th {
             color: white;
-            padding: 1rem;
+            padding: 16px;
             text-align: left;
             font-weight: 600;
             border: none;
         }
         
         .admin-table td {
-            padding: 1rem;
+            padding: 16px;
             border-bottom: 1px solid #eee;
+            vertical-align: middle;
         }
         
         .admin-table tbody tr:hover {
-            background: #f8f9fa;
+            background: #f9f9f9;
         }
         
-        /* ===== BOTONES ===== */
+        /* BOTONES */
         .btn {
             display: inline-block;
-            padding: 0.5rem 1rem;
-            border-radius: 5px;
+            padding: 8px 16px;
+            border-radius: 6px;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 500;
             border: none;
             cursor: pointer;
             transition: all 0.3s;
         }
         
         .btn-primary {
-            background: #3498db;
+            background: #000;
             color: white;
         }
         
         .btn-primary:hover {
-            background: #2980b9;
+            background: #333;
+            transform: translateY(-2px);
         }
         
         .btn-success {
-            background: #2ecc71;
+            background: #28a745;
             color: white;
-        }
-        
-        .btn-success:hover {
-            background: #27ae60;
         }
         
         .btn-warning {
-            background: #f39c12;
-            color: white;
-        }
-        
-        .btn-warning:hover {
-            background: #d68910;
+            background: #ffc107;
+            color: #000;
         }
         
         .btn-danger {
-            background: #e74c3c;
+            background: #dc3545;
             color: white;
         }
         
-        .btn-danger:hover {
-            background: #c0392b;
+        /* ESTADÍSTICAS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
         }
         
-        .btn-sm {
-            padding: 0.3rem 0.6rem;
-            font-size: 0.85rem;
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
         }
         
-        /* ===== BADGES ===== */
-        .badge {
-            display: inline-block;
-            padding: 0.25rem 0.5rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
+        .stat-card:hover {
+            transform: translateY(-5px);
         }
         
-        .badge-success {
-            background: #d4edda;
-            color: #155724;
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
         }
         
-        .badge-warning {
-            background: #fff3cd;
-            color: #856404;
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #222;
+            margin: 10px 0;
         }
         
-        .badge-danger {
-            background: #f8d7da;
-            color: #721c24;
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         
-        /* ===== RESPONSIVE ===== */
+        /* RESPONSIVE */
         @media (max-width: 768px) {
-            .admin-container {
+            body {
                 flex-direction: column;
             }
             
@@ -243,107 +247,129 @@
                 position: relative;
             }
             
-            .admin-content {
+            .admin-main {
                 margin-left: 0;
-                padding: 1rem;
+                padding: 15px;
+            }
+            
+            .admin-menu {
+                display: flex;
+                overflow-x: auto;
+                padding: 10px;
+            }
+            
+            .menu-item {
+                flex-shrink: 0;
+            }
+            
+            .menu-link {
+                padding: 10px 15px;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+            
+            .menu-link:hover,
+            .menu-link.active {
+                border-left: none;
+                border-bottom: 3px solid #ff0000;
             }
         }
     </style>
     {% block extra_css %}{% endblock %}
 </head>
 <body>
-    <div class="admin-container">
-        <!-- SIDEBAR -->
-        <div class="admin-sidebar">
-            <div class="sidebar-header">
-                <h1>ASICS Store</h1>
-                <p>Panel de Administración</p>
-                <div class="mt-2">
-                    <small class="text-muted">Usuario: {{ user.username }}</small>
-                </div>
+    <!-- SIDEBAR -->
+    <div class="admin-sidebar">
+        <div class="sidebar-header">
+            <h2>ASICS Store</h2>
+            <p>Panel de Administración</p>
+            <div style="margin-top: 15px; color: #aaa; font-size: 0.85rem;">
+                <i class="bi bi-person-circle me-2"></i>{{ user.username }}
             </div>
-            
-            <nav class="admin-nav">
-                <div class="nav-item">
-                    <a href="{% url 'admin_dashboard' %}" 
-                       class="nav-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
-                        <i class="bi bi-speedometer2"></i> Dashboard
-                    </a>
-                </div>
-                
-                <div class="nav-item">
-                    <a href="{% url 'admin_productos' %}" 
-                       class="nav-link {% if 'productos' in request.resolver_match.url_name %}active{% endif %}">
-                        <i class="bi bi-box-seam"></i> Productos
-                    </a>
-                </div>
-                
-                <div class="nav-item">
-                    <a href="{% url 'admin_categorias' %}" 
-                       class="nav-link {% if 'categorias' in request.resolver_match.url_name %}active{% endif %}">
-                        <i class="bi bi-tags"></i> Categorías
-                    </a>
-                </div>
-                
-                <div class="nav-item">
-                    <a href="{% url 'admin_ordenes' %}" 
-                       class="nav-link {% if 'ordenes' in request.resolver_match.url_name %}active{% endif %}">
-                        <i class="bi bi-receipt"></i> Órdenes
-                    </a>
-                </div>
-                
-                <div class="nav-item">
-                    <a href="{% url 'admin_usuarios' %}" 
-                       class="nav-link {% if 'usuarios' in request.resolver_match.url_name %}active{% endif %}">
-                        <i class="bi bi-people"></i> Usuarios
-                    </a>
-                </div>
-                
-                <div class="nav-item mt-4">
-                    <a href="{% url 'inicio' %}" class="nav-link text-warning">
-                        <i class="bi bi-arrow-left"></i> Volver a la Tienda
-                    </a>
-                </div>
-            </nav>
         </div>
         
-        <!-- CONTENIDO PRINCIPAL -->
-        <div class="admin-content">
-            <!-- Header del contenido -->
-            <div class="admin-header">
-                <div>
-                    <h1>{% block page_title %}Panel de Administración{% endblock %}</h1>
-                    <p class="lead">{% block page_subtitle %}Gestiona tu tienda ASICS{% endblock %}</p>
-                </div>
-                <div>
-                    {% block page_actions %}{% endblock %}
-                </div>
-            </div>
+        <ul class="admin-menu">
+            <li class="menu-item">
+                <a href="{% url 'admin_dashboard' %}" 
+                   class="menu-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                </a>
+            </li>
             
-            <!-- Mensajes -->
-            {% if messages %}
-            <div class="mb-3">
-                {% for message in messages %}
-                <div class="alert alert-{{ message.tags }}">
-                    {{ message }}
-                </div>
-                {% endfor %}
-            </div>
-            {% endif %}
+            <li class="menu-item">
+                <a href="{% url 'admin_productos' %}" 
+                   class="menu-link {% if 'productos' in request.resolver_match.url_name %}active{% endif %}">
+                    <i class="bi bi-box-seam"></i> Productos
+                </a>
+            </li>
             
-            <!-- Contenido específico -->
-            {% block admin_content %}
-            {% endblock %}
+            <li class="menu-item">
+                <a href="{% url 'admin_categorias' %}" 
+                   class="menu-link {% if 'categorias' in request.resolver_match.url_name %}active{% endif %}">
+                    <i class="bi bi-tags"></i> Categorías
+                </a>
+            </li>
+            
+            <li class="menu-item">
+                <a href="{% url 'admin_ordenes' %}" 
+                   class="menu-link {% if 'ordenes' in request.resolver_match.url_name %}active{% endif %}">
+                    <i class="bi bi-receipt"></i> Órdenes
+                </a>
+            </li>
+            
+            <li class="menu-item">
+                <a href="{% url 'admin_usuarios' %}" 
+                   class="menu-link {% if 'usuarios' in request.resolver_match.url_name %}active{% endif %}">
+                    <i class="bi bi-people"></i> Usuarios
+                </a>
+            </li>
+            
+            <li class="menu-item" style="margin-top: 30px;">
+                <a href="{% url 'inicio' %}" class="menu-link" style="color: #ff0000;">
+                    <i class="bi bi-arrow-left"></i> Volver a la Tienda
+                </a>
+            </li>
+        </ul>
+    </div>
+    
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="admin-main">
+        <!-- Header -->
+        <div class="admin-header">
+            <div>
+                <h1>{% block page_title %}Panel de Administración{% endblock %}</h1>
+                <p>{% block page_subtitle %}Gestiona tu tienda ASICS{% endblock %}</p>
+            </div>
+            <div>
+                {% block page_actions %}{% endblock %}
+            </div>
         </div>
+        
+        <!-- Mensajes -->
+        {% if messages %}
+        <div style="margin-bottom: 20px;">
+            {% for message in messages %}
+            <div style="padding: 12px 16px; margin-bottom: 10px; border-radius: 6px; 
+                        {% if message.tags == 'success' %}background: #d4edda; color: #155724; border: 1px solid #c3e6cb;
+                        {% elif message.tags == 'error' %}background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;
+                        {% else %}background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb;{% endif %} ">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <!-- Contenido específico -->
+        {% block admin_content %}
+        {% endblock %}
     </div>
     
     <script>
-        // JavaScript básico para el panel
+        // Confirmar eliminaciones
         document.addEventListener('DOMContentLoaded', function() {
-            // Confirmación para eliminar elementos
-            document.querySelectorAll('.btn-eliminar').forEach(btn => {
-                btn.addEventListener('click', function(e) {
-                    if (!confirm('¿Estás seguro de eliminar este elemento?')) {
+            document.querySelectorAll('.btn-danger').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (!confirm('¿Estás seguro de eliminar este elemento? Esta acción no se puede deshacer.')) {
                         e.preventDefault();
                     }
                 });

@@ -8,12 +8,7 @@ SECRET_KEY = 'django-insecure-clave-secreta-aqui-cambiar-en-produccion'
 
 DEBUG = True
 
-ALLOWED_HOSTS = [
-    'localhost',
-    '127.0.0.1',
-    '9000-firebase-proyectomeza6-1766027142749.cluster-thle3dudhffpwss7zs5hxaeu2o.cloudworkstations.dev',
-    '9002-firebase-proyectomeza6-1766027142749.cluster-thle3dudhffpwss7zs5hxaeu2o.cloudworkstations.dev',
-]
+ALLOWED_HOSTS = ['*']
 
 CSRF_TRUSTED_ORIGINS = [
     'https://9000-firebase-proyectomeza6-1766027142749.cluster-thle3dudhffpwss7zs5hxaeu2o.cloudworkstations.dev',
@@ -53,7 +48,6 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'store.context_processors.carrito_context',
             ],
         },
     },
@@ -102,3 +96,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/'
+
+# Configuraciones de Sesión para el Carrito
+SESSION_ENGINE = 'django.contrib.sessions.backends.db'
+SESSION_COOKIE_AGE = 1209600  # 2 semanas
+SESSION_SAVE_EVERY_REQUEST = True

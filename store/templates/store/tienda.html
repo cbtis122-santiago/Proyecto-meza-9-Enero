@@ -1,439 +1,227 @@
 {% extends 'store/base.html' %}
-{% load static %}
 
-{% block title %}Tienda - ASICS Store{% endblock %}
-
-{% block content %}
+{% block extra_css %}
 <style>
-    /* ===== ESTILOS PARA LA TIENDA ===== */
-    .tienda-hero {
-        background: linear-gradient(135deg, #000000, #333333);
-        color: white;
-        padding: 3rem 0;
+    .tienda-header {
         text-align: center;
-        margin-bottom: 3rem;
+        padding: 40px 20px;
+        background-color: #eee;
+        margin-bottom: 40px;
     }
-    
-    .tienda-hero h1 {
-        font-size: 2.8rem;
-        margin-bottom: 1rem;
-        font-family: 'Playfair Display', serif;
+
+    .tienda-header h1 {
+        font-size: 3rem;
+        margin: 0;
     }
-    
-    .filtros-container {
-        background: white;
-        border-radius: 12px;
-        padding: 1.5rem;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        margin-bottom: 2rem;
-    }
-    
-    .filtros-grid {
+
+    .tienda-layout {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 1.5rem;
-        align-items: end;
+        grid-template-columns: 250px 1fr;
+        gap: 40px;
     }
-    
-    .filtro-grupo label {
+
+    /* Barra lateral de filtros */
+    .filtros-sidebar {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        height: fit-content;
+    }
+
+    .filtros-sidebar h3 {
+        font-size: 1.5rem;
+        margin: 0 0 20px 0;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    .filtros-sidebar .lista-categorias {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .filtros-sidebar .lista-categorias li {
+        margin-bottom: 10px;
+    }
+
+    .filtros-sidebar .lista-categorias a {
         display: block;
-        margin-bottom: 0.5rem;
-        font-weight: 600;
-        color: #2c3e50;
+        padding: 10px 15px;
+        border-radius: 5px;
+        transition: background-color 0.3s, color 0.3s;
+        font-weight: 500;
     }
-    
-    .filtro-grupo select,
-    .filtro-grupo input {
-        width: 100%;
-        padding: 0.8rem;
-        border: 2px solid #e0e0e0;
-        border-radius: 8px;
-        font-size: 1rem;
-        transition: border-color 0.3s;
+
+    .filtros-sidebar .lista-categorias a:hover {
+        background-color: #f0f0f0;
     }
-    
-    .filtro-grupo select:focus,
-    .filtro-grupo input:focus {
-        border-color: #000;
-        outline: none;
-    }
-    
-    .btn-filtrar {
-        background: #000;
+
+    .filtros-sidebar .lista-categorias a.active {
+        background-color: #000000;
         color: white;
-        border: none;
-        padding: 0.8rem 2rem;
-        border-radius: 8px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: transform 0.3s;
     }
     
-    .btn-filtrar:hover {
-        transform: translateY(-2px);
-        background: #333;
+    .filtros-sidebar .lista-categorias a.all-products {
+        color: #FF0000;
+        font-weight: bold;
     }
-    
-    /* ===== GRID DE PRODUCTOS (3 en 3) ===== */
-    .productos-grid {
+
+    /* Grid de productos */
+    .product-grid-container {
+        width: 100%;
+    }
+
+    .product-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 2rem;
-        margin-bottom: 3rem;
+        gap: 30px;
+    }
+
+    .product-card {
+        background-color: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .product-card .product-image-link {
+        display: block;
     }
     
-    @media (max-width: 1200px) {
-        .productos-grid {
+    .product-card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    .product-card .product-info {
+        padding: 20px;
+        text-align: left;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-card h3 {
+        font-size: 1.3rem;
+        margin: 0 0 10px 0;
+    }
+
+    .product-card .product-category {
+        color: #777;
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+    }
+
+    .product-card .product-price {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #FF0000;
+        margin-top: auto;
+    }
+
+    .product-card .add-to-cart-form {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        align-items: center;
+        padding: 0 20px 20px 20px;
+    }
+    
+    .product-card .quantity-input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    .product-card .add-to-cart-btn {
+        background-color: #000000;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+    
+    .product-card .add-to-cart-btn:hover {
+        background-color: #FF0000;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        .tienda-layout {
+            grid-template-columns: 1fr;
+        }
+        .product-grid {
             grid-template-columns: repeat(2, 1fr);
         }
     }
-    
+
     @media (max-width: 768px) {
-        .productos-grid {
+        .product-grid {
             grid-template-columns: 1fr;
         }
     }
-    
-    /* ===== TARJETA DE PRODUCTO ===== */
-    .producto-card {
-        background: white;
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: 0 6px 15px rgba(0,0,0,0.08);
-        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        position: relative;
-        border: 1px solid #f0f0f0;
-    }
-    
-    .producto-card:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 15px 30px rgba(0,0,0,0.15);
-    }
-    
-    .producto-imagen-container {
-        position: relative;
-        height: 250px;
-        overflow: hidden;
-    }
-    
-    .producto-imagen {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.5s;
-    }
-    
-    .producto-card:hover .producto-imagen {
-        transform: scale(1.05);
-    }
-    
-    .producto-badge {
-        position: absolute;
-        top: 15px;
-        right: 15px;
-        background: #000;
-        color: white;
-        padding: 0.4rem 0.8rem;
-        border-radius: 20px;
-        font-size: 0.8rem;
-        font-weight: 600;
-    }
-    
-    .producto-info {
-        padding: 1.5rem;
-    }
-    
-    .producto-categoria {
-        color: #7f8c8d;
-        font-size: 0.9rem;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 0.5rem;
-    }
-    
-    .producto-nombre {
-        font-size: 1.3rem;
-        font-weight: 700;
-        color: #2c3e50;
-        margin-bottom: 0.8rem;
-        line-height: 1.3;
-    }
-    
-    .producto-descripcion {
-        color: #666;
-        font-size: 0.95rem;
-        line-height: 1.5;
-        margin-bottom: 1rem;
-        height: 60px;
-        overflow: hidden;
-    }
-    
-    .producto-precio-container {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-top: 1rem;
-        padding-top: 1rem;
-        border-top: 1px solid #eee;
-    }
-    
-    .producto-precio {
-        font-size: 1.8rem;
-        font-weight: 700;
-        color: #000;
-    }
-    
-    .btn-agregar-carrito {
-        background: #000;
-        color: white;
-        border: none;
-        padding: 0.7rem 1.5rem;
-        border-radius: 8px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.3s;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-    }
-    
-    .btn-agregar-carrito:hover {
-        background: #333;
-        transform: scale(1.05);
-    }
-    
-    .btn-agregar-carrito:disabled {
-        background: #ccc;
-        cursor: not-allowed;
-        transform: none;
-    }
-    
-    .sin-productos {
-        grid-column: 1 / -1;
-        text-align: center;
-        padding: 4rem 2rem;
-        background: white;
-        border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-    
-    .sin-productos h3 {
-        color: #2c3e50;
-        margin-bottom: 1rem;
-    }
-    
-    .sin-productos p {
-        color: #7f8c8d;
-        margin-bottom: 2rem;
-    }
-    
-    /* ===== PAGINACIÓN ===== */
-    .paginacion {
-        display: flex;
-        justify-content: center;
-        gap: 0.5rem;
-        margin-top: 3rem;
-    }
-    
-    .pagina-btn {
-        background: white;
-        border: 2px solid #e0e0e0;
-        color: #333;
-        padding: 0.6rem 1.2rem;
-        border-radius: 6px;
-        cursor: pointer;
-        transition: all 0.3s;
-        font-weight: 600;
-    }
-    
-    .pagina-btn:hover {
-        border-color: #000;
-        color: #000;
-    }
-    
-    .pagina-btn.active {
-        background: #000;
-        border-color: #000;
-        color: white;
-    }
 </style>
+{% endblock %}
 
-<!-- HERO SECTION -->
-<section class="tienda-hero">
-    <div class="container">
-        <h1>Descubre lo Mejor de ASICS</h1>
-        <p class="lead">Calzado y ropa deportiva de alta calidad para tu rendimiento máximo</p>
-    </div>
-</section>
+{% block content %}
 
-<div class="container">
-    <!-- FILTROS -->
-    <div class="filtros-container">
-        <form method="get" action="{% url 'tienda' %}" id="filtroForm">
-            <div class="filtros-grid">
-                <div class="filtro-grupo">
-                    <label for="categoria">Categoría</label>
-                    <select name="categoria" id="categoria" onchange="this.form.submit()">
-                        <option value="">Todas las categorías</option>
-                        {% for categoria in categorias %}
-                        <option value="{{ categoria.id }}" 
-                            {% if request.GET.categoria == categoria.id|stringformat:"i" %}selected{% endif %}>
-                            {{ categoria.nombre }}
-                        </option>
-                        {% endfor %}
-                    </select>
-                </div>
-                
-                <div class="filtro-grupo">
-                    <label for="nombre">Buscar por nombre</label>
-                    <input type="text" name="nombre" id="nombre" 
-                           placeholder="Ej: Zapatillas, Ropa, Accesorios..."
-                           value="{{ request.GET.nombre }}">
-                </div>
-                
-                <div class="filtro-grupo">
-                    <button type="submit" class="btn-filtrar">
-                        <i class="bi bi-search me-2"></i>Buscar Productos
-                    </button>
-                </div>
-            </div>
-        </form>
-    </div>
-
-    <!-- PRODUCTOS -->
-    {% if productos %}
-    <div class="productos-grid">
-        {% for producto in productos %}
-        <div class="producto-card">
-            <div class="producto-imagen-container">
-                {% if producto.imagen %}
-                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" class="producto-imagen">
-                {% else %}
-                <img src="https://via.placeholder.com/400x250?text=ASICS" alt="{{ producto.nombre }}" class="producto-imagen">
-                {% endif %}
-                
-                {% if producto.destacado %}
-                <span class="producto-badge">🔥 Destacado</span>
-                {% endif %}
-            </div>
-            
-            <div class="producto-info">
-                <div class="producto-categoria">{{ producto.categoria.nombre }}</div>
-                <h3 class="producto-nombre">{{ producto.nombre }}</h3>
-                <p class="producto-descripcion">{{ producto.descripcion|truncatechars:100 }}</p>
-                
-                <div class="producto-precio-container">
-                    <div class="producto-precio">${{ producto.precio }}</div>
-                    
-                    <form method="post" action="{% url 'agregar_al_carrito' producto.id %}" class="form-agregar-carrito">
-                        {% csrf_token %}
-                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                        <button type="submit" class="btn-agregar-carrito" 
-                                {% if producto.stock == 0 %}disabled{% endif %}>
-                            <i class="bi bi-cart-plus"></i>
-                            {% if producto.stock > 0 %}
-                                Agregar
-                            {% else %}
-                                Sin Stock
-                            {% endif %}
-                        </button>
-                    </form>
-                </div>
-                
-                {% if producto.stock > 0 and producto.stock <= 5 %}
-                <div class="mt-2 text-warning">
-                    <small><i class="bi bi-exclamation-triangle me-1"></i>Solo quedan {{ producto.stock }} unidades</small>
-                </div>
-                {% elif producto.stock == 0 %}
-                <div class="mt-2 text-danger">
-                    <small><i class="bi bi-x-circle me-1"></i>Agotado</small>
-                </div>
-                {% endif %}
-            </div>
-        </div>
-        {% endfor %}
-    </div>
-    
-    <!-- PAGINACIÓN (si implementas paginación después) -->
-    {% if productos.has_other_pages %}
-    <div class="paginacion">
-        {% if productos.has_previous %}
-        <a href="?page={{ productos.previous_page_number }}{% if request.GET.categoria %}&categoria={{ request.GET.categoria }}{% endif %}{% if request.GET.nombre %}&nombre={{ request.GET.nombre }}{% endif %}" 
-           class="pagina-btn">
-            <i class="bi bi-chevron-left"></i>
-        </a>
-        {% endif %}
-        
-        {% for num in productos.paginator.page_range %}
-            {% if productos.number == num %}
-            <span class="pagina-btn active">{{ num }}</span>
-            {% else %}
-            <a href="?page={{ num }}{% if request.GET.categoria %}&categoria={{ request.GET.categoria }}{% endif %}{% if request.GET.nombre %}&nombre={{ request.GET.nombre }}{% endif %}" 
-               class="pagina-btn">{{ num }}</a>
-            {% endif %}
-        {% endfor %}
-        
-        {% if productos.has_next %}
-        <a href="?page={{ productos.next_page_number }}{% if request.GET.categoria %}&categoria={{ request.GET.categoria }}{% endif %}{% if request.GET.nombre %}&nombre={{ request.GET.nombre }}{% endif %}" 
-           class="pagina-btn">
-            <i class="bi bi-chevron-right"></i>
-        </a>
-        {% endif %}
-    </div>
-    {% endif %}
-    
-    {% else %}
-    <div class="sin-productos">
-        <h3>😔 No encontramos productos</h3>
-        <p>No hay productos que coincidan con tu búsqueda.</p>
-        <a href="{% url 'tienda' %}" class="btn btn-outline">
-            <i class="bi bi-arrow-clockwise me-2"></i>Ver todos los productos
-        </a>
-    </div>
-    {% endif %}
+<div class="tienda-header">
+    <h1>{{ titulo }}</h1>
 </div>
 
-<script>
-    // Agregar al carrito sin recargar la página
-    document.querySelectorAll('.form-agregar-carrito').forEach(form => {
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Verificar si el usuario está autenticado
-            {% if not user.is_authenticated %}
-                // Para usuarios no autenticados, usar AJAX para agregar al carrito de sesión
-                fetch(this.action, {
-                    method: 'POST',
-                    headers: {
-                        'X-CSRFToken': this.querySelector('[name=csrfmiddlewaretoken]').value,
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: new URLSearchParams(new FormData(this))
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        // Mostrar mensaje de éxito
-                        alert(data.message);
-                        // Actualizar contador del carrito
-                        if (data.carrito_count) {
-                            document.querySelectorAll('.carrito-count').forEach(el => {
-                                el.textContent = data.carrito_count;
-                            });
-                        }
-                    } else {
-                        alert('Error: ' + data.error);
-                    }
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    alert('Error al agregar al carrito');
-                });
-            {% else %}
-                // Para usuarios autenticados, enviar el formulario normalmente
-                this.submit();
-            {% endif %}
-        });
-    });
-</script>
+<div class="tienda-layout">
+    <aside class="filtros-sidebar">
+        <h3>Categorías</h3>
+        <ul class="lista-categorias">
+            <li><a href="{% url 'tienda' %}" class="all-products {% if not categoria_seleccionada %}active{% endif %}">Todos los Productos</a></li>
+            {% for categoria in categorias %}
+                <li>
+                    <a href="{% url 'productos_por_categoria' categoria.id %}" class="{% if categoria_seleccionada.id == categoria.id %}active{% endif %}">
+                        {{ categoria.nombre }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </aside>
+
+    <div class="product-grid-container">
+        <div class="product-grid">
+            {% for producto in productos %}
+                <div class="product-card">
+                    <a href="{% url 'detalle_producto' producto.id %}" class="product-image-link">
+                        <img src="{% if producto.imagen %}{{ producto.imagen.url }}{% else %}/static/placeholder.png{% endif %}" alt="{{ producto.nombre }}">
+                    </a>
+                    <div class="product-info">
+                        <h3>{{ producto.nombre }}</h3>
+                        <p class="product-category">{{ producto.categoria.nombre }}</p>
+                        <p class="product-price">${{ producto.precio|floatformat:2 }}</p>
+                    </div>
+                    <form action="{% url 'agregar_al_carrito' producto.id %}" method="post" class="add-to-cart-form">
+                        {% csrf_token %}
+                        <input type="number" name="cantidad" value="1" min="1" class="quantity-input">
+                        <button type="submit" class="add-to-cart-btn">🛒</button>
+                    </form>
+                </div>
+            {% empty %}
+                <p>No hay productos disponibles en esta categoría.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
 {% endblock %}

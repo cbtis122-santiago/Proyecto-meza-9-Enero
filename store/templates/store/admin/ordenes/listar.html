@@ -1,57 +1,94 @@
 {% extends 'store/admin/base_admin.html' %}
 
-{% block page_title %}Órdenes{% endblock %}
-{% block page_subtitle %}Gestión de pedidos y compras de la tienda{% endblock %}
+{% block extra_admin_css %}
+<style>
+    .admin-table-container {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
+
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .admin-table thead {
+        background-color: #f1f1f1;
+    }
+
+    .admin-table th, .admin-table td {
+        padding: 15px 20px;
+        text-align: left;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .admin-table th {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .admin-table tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+
+    .actions a {
+        margin-right: 10px;
+        padding: 5px 10px;
+        border-radius: 5px;
+        text-decoration: none;
+    }
+
+    .actions .view-btn {
+        background-color: #17a2b8;
+        color: white;
+    }
+    
+    .status {
+        padding: 5px 10px;
+        border-radius: 15px;
+        font-weight: bold;
+        font-size: 0.9rem;
+    }
+    .status-completada { background-color: #d4edda; color: #155724; }
+    .status-pendiente { background-color: #fff3cd; color: #856404; }
+    .status-cancelada { background-color: #f8d7da; color: #721c24; }
+
+</style>
+{% endblock %}
 
 {% block admin_content %}
-<div class="admin-card">
-    <div class="table-responsive">
-        <table class="admin-table">
-            <thead>
-                <tr>
-                    <th>ID de Orden</th>
-                    <th>Cliente</th>
-                    <th>Estado</th>
-                    <th>Total</th>
-                    <th>Fecha</th>
-                    <th>Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for orden in ordenes %}
-                <tr>
-                    <td>#{{ orden.id }}</td>
-                    <td>{{ orden.cliente.username }}</td>
-                    <td>
-                        {% if orden.estado == 'Pendiente' %}
-                            <span class="badge bg-warning text-dark">Pendiente</span>
-                        {% elif orden.estado == 'Procesando' %}
-                            <span class="badge bg-info text-dark">Procesando</span>
-                        {% elif orden.estado == 'Enviado' %}
-                            <span class="badge bg-primary">Enviado</span>
-                        {% elif orden.estado == 'Entregado' %}
-                            <span class="badge bg-success">Entregado</span>
-                        {% else %}
-                            <span class="badge bg-secondary">{{ orden.estado }}</span>
-                        {% endif %}
-                    </td>
-                    <td>${{ orden.total|floatformat:2 }}</td>
-                    <td>{{ orden.fecha|date:"d/m/Y H:i" }}</td>
-                    <td>
-                        <a href="{% url 'admin_detalles_orden' orden.id %}" class="btn btn-sm btn-outline-primary">
-                            <i class="fas fa-eye"></i> Ver Detalles
-                        </a>
-                    </td>
-                </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="6" class="text-center py-5">
-                        No hay órdenes registradas todavía.
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+<div class="content-header">
+    <h1>{{ titulo }}</h1>
+</div>
+
+<div class="admin-table-container">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID Orden</th>
+                <th>Cliente</th>
+                <th>Fecha</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for orden in ordenes %}
+            <tr>
+                <td>#{{ orden.id }}</td>
+                <td>{{ orden.cliente.username }}</td>
+                <td>{{ orden.fecha_orden|date:"d/m/Y" }}</td>
+                <td>${{ orden.get_total_carrito|floatformat:2 }}</td>
+                <td><span class="status status-{{ orden.estado|lower }}">{{ orden.estado }}</span></td>
+                <td class="actions">
+                    <a href="{% url 'admin_orden_detalle' orden.id %}" class="view-btn">Ver Detalles</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
 </div>
 {% endblock %}

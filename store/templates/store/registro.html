@@ -1,23 +1,104 @@
 {% extends 'store/base.html' %}
 
-{% block title %}Registro - Tienda ASICS{% endblock %}
+{% block extra_css %}
+<style>
+    .auth-container {
+        max-width: 500px;
+        margin: 60px auto;
+        padding: 40px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .auth-container h1 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+    
+    .form-group label {
+        display: none; /* Los placeholders actuarán como etiquetas */
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+
+    .form-group input:focus {
+        outline: none;
+        border-color: #FF0000;
+    }
+
+    .submit-btn {
+        background-color: #FF0000;
+        color: white;
+        padding: 15px;
+        border: none;
+        border-radius: 5px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        width: 100%;
+        transition: background-color 0.3s;
+    }
+
+    .submit-btn:hover {
+        background-color: #cc0000;
+    }
+
+    .auth-switch {
+        text-align: center;
+        margin-top: 25px;
+    }
+
+    .auth-switch a {
+        color: #FF0000;
+        font-weight: bold;
+    }
+    
+    .form-error {
+        color: #FF0000;
+        font-size: 0.9rem;
+        margin-top: 5px;
+    }
+
+</style>
+{% endblock %}
 
 {% block content %}
-<style>
-    .auth-form {
-        max-width: 400px;
-        margin: 2rem auto;
-        padding: 2rem;
-        border: 1px solid #ccc;
-    }
-</style>
-
-<div class="auth-form">
-    <h2>Crear una Cuenta</h2>
+<div class="auth-container">
+    <h1>{{ titulo }}</h1>
     <form method="post">
         {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" style="width: 100%; padding: 10px; background-color: #002d72; color: white; border: none;">Registrarse</button>
+        {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                <input type="{{ field.field.widget.input_type }}" 
+                       name="{{ field.name }}" 
+                       id="{{ field.id_for_label }}" 
+                       class="form-control" 
+                       placeholder="{{ field.label }}"
+                       required>
+                {% if field.errors %}
+                    <div class="form-error">
+                        {{ field.errors.as_text }}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="submit-btn">Crear Cuenta</button>
     </form>
+    <div class="auth-switch">
+        <p>¿Ya tienes una cuenta? <a href="{% url 'login' %}">Inicia Sesión</a></p>
+    </div>
 </div>
 {% endblock %}

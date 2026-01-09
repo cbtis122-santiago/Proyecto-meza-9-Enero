@@ -1,25 +1,106 @@
 {% extends 'store/admin/base_admin.html' %}
 
-{% block page_title %}Editar Producto{% endblock %}
-{% block page_subtitle %}Modifica la información de "{{ producto.nombre }}"{% endblock %}
+{% block extra_admin_css %}
+<style>
+    .form-container {
+        max-width: 800px;
+        background-color: #fff;
+        padding: 40px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ced4da;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+    
+    .form-group input[type="checkbox"] {
+        width: auto;
+        margin-right: 10px;
+    }
+
+    .form-actions {
+        margin-top: 30px;
+        display: flex;
+        gap: 15px;
+    }
+
+    .submit-btn, .cancel-btn {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+    }
+    
+    .submit-btn {
+        background-color: #FF0000;
+        color: white;
+    }
+
+    .cancel-btn {
+        background-color: #6c757d;
+        color: white;
+    }
+    
+    .current-image {
+        max-width: 150px; 
+        margin-top: 10px; 
+        border-radius: 5px;
+    }
+
+</style>
+{% endblock %}
 
 {% block admin_content %}
-<div class="row justify-content-center">
-    <div class="col-lg-8">
-        <div class="admin-card">
-            <h4>Información del Producto</h4>
-            <hr>
-            <form method="POST" enctype="multipart/form-data">
-                {% csrf_token %}
-
-                {{ form.as_p }}
-
-                <div class="mt-4 text-end">
-                    <a href="{% url 'admin_productos' %}" class="btn btn-outline-secondary">Cancelar</a>
-                    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
-                </div>
-            </form>
-        </div>
-    </div>
+<div class="content-header">
+    <h1>{{ titulo }}</h1>
 </div>
+
+<div class="form-container">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.name == 'imagen' and producto.imagen %}
+                    <p>Imagen Actual:</p>
+                    <img src="{{ producto.imagen.url }}" alt="Imagen de {{ producto.nombre }}" class="current-image">
+                {% endif %}
+                {% if field.help_text %}
+                    <small style="color: #6c757d">{{ field.help_text }}</small>
+                {% endif %}
+                {% for error in field.errors %}
+                    <div style="color: #dc3545; font-size: 0.9rem; margin-top: 5px;">{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <div class="form-actions">
+            <button type="submit" class="submit-btn">Actualizar Producto</button>
+            <a href="{% url 'admin_productos_listar' %}" class="cancel-btn">Cancelar</a>
+        </div>
+    </form>
+</div>
+
 {% endblock %}

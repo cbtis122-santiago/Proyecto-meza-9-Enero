@@ -1,83 +1,107 @@
-{% extends 'store/admin/base.html' %}
+{% extends 'store/admin/base_admin.html' %}
 
-{% block page_title %}Productos{% endblock %}
-{% block page_subtitle %}Gestiona el catálogo de productos{% endblock %}
+{% block extra_admin_css %}
+<style>
+    .admin-table-container {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
 
-{% block page_actions %}
-<a href="{% url 'crear_producto' %}" class="btn btn-success">
-    <i class="bi bi-plus-circle me-2"></i> Nuevo Producto
-</a>
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .admin-table thead {
+        background-color: #f1f1f1;
+    }
+
+    .admin-table th, .admin-table td {
+        padding: 15px 20px;
+        text-align: left;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .admin-table th {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .admin-table tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+
+    .product-img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 5px;
+        vertical-align: middle;
+    }
+
+    .actions a {
+        margin-right: 10px;
+        padding: 5px 10px;
+        border-radius: 5px;
+        text-decoration: none;
+    }
+
+    .actions .edit-btn {
+        background-color: #ffc107;
+        color: #333;
+    }
+    
+    .actions .delete-btn {
+        background-color: #dc3545;
+        color: white;
+    }
+
+</style>
 {% endblock %}
 
 {% block admin_content %}
-<div class="admin-card">
-    <div style="overflow-x: auto;">
-        <table class="admin-table">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Imagen</th>
-                    <th>Nombre</th>
-                    <th>Categoría</th>
-                    <th>Precio</th>
-                    <th>Stock</th>
-                    <th>Estado</th>
-                    <th>Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for producto in productos %}
-                <tr>
-                    <td>{{ producto.id }}</td>
-                    <td>
-                        {% if producto.imagen %}
-                        <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">
-                        {% else %}
-                        <div style="width: 50px; height: 50px; background: #eee; border-radius: 5px; display: flex; align-items: center; justify-content: center;">
-                            <i class="bi bi-image" style="color: #999;"></i>
-                        </div>
-                        {% endif %}
-                    </td>
-                    <td>{{ producto.nombre }}</td>
-                    <td>{{ producto.categoria.nombre }}</td>
-                    <td>${{ producto.precio }}</td>
-                    <td>
-                        {% if producto.stock > 10 %}
-                        <span class="badge badge-success">{{ producto.stock }}</span>
-                        {% elif producto.stock > 0 %}
-                        <span class="badge badge-warning">{{ producto.stock }}</span>
-                        {% else %}
-                        <span class="badge badge-danger">Agotado</span>
-                        {% endif %}
-                    </td>
-                    <td>
-                        {% if producto.activo %}
-                        <span class="badge badge-success">Activo</span>
-                        {% else %}
-                        <span class="badge badge-danger">Inactivo</span>
-                        {% endif %}
-                    </td>
-                    <td>
-                        <div style="display: flex; gap: 0.5rem;">
-                            <a href="{% url 'editar_producto' producto.id %}" class="btn btn-sm btn-primary">
-                                <i class="bi bi-pencil"></i>
-                            </a>
-                            <a href="{% url 'eliminar_producto' producto.id %}" class="btn btn-sm btn-danger btn-eliminar">
-                                <i class="bi bi-trash"></i>
-                            </a>
-                        </div>
-                    </td>
-                </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="8" style="text-align: center; padding: 2rem;">
-                        No hay productos registrados.
-                        <a href="{% url 'crear_producto' %}" class="btn btn-success mt-2">Crear Primer Producto</a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+<div class="content-header">
+    <h1>{{ titulo }}</h1>
+    <a href="{% url 'admin_productos_crear' %}" class="add-new-btn">+ Añadir Producto</a>
+</div>
+
+<div class="admin-table-container">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for producto in productos %}
+            <tr>
+                <td>{{ producto.id }}</td>
+                <td>
+                    {% if producto.imagen %}
+                        <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" class="product-img">
+                    {% else %}
+                        <span>N/A</span>
+                    {% endif %}
+                </td>
+                <td>{{ producto.nombre }}</td>
+                <td>{{ producto.categoria.nombre }}</td>
+                <td>${{ producto.precio|floatformat:2 }}</td>
+                <td>{{ producto.stock }}</td>
+                <td class="actions">
+                    <a href="{% url 'admin_productos_editar' producto.id %}" class="edit-btn">Editar</a>
+                    <a href="{% url 'admin_productos_eliminar' producto.id %}" class="delete-btn">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
 </div>
 {% endblock %}

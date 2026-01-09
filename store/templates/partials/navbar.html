@@ -1,28 +1,49 @@
 <nav class="navbar">
-    <div class="container">
-        <a class="navbar-brand" href="{% url 'inicio' %}">ASICS Store</a>
-        <ul class="navbar-nav">
-            <li><a href="{% url 'inicio' %}">Inicio</a></li>
-            <li><a href="{% url 'tienda' %}">Tienda</a></li>
-            <li><a href="{% url 'sobre_nosotros' %}">Sobre Nosotros</a></li>
-            <li><a href="{% url 'contacto' %}">Contacto</a></li>
-            {% if user.is_authenticated %}
-                <li><a href="{% url 'admin_panel' %}">Admin</a></li>
-                <li><a href="{% url 'logout' %}">Logout</a></li>
-            {% else %}
-                <li><a href="{% url 'login' %}">Login</a></li>
-                <li><a href="{% url 'registro' %}">Registro</a></li>
-            {% endif %}
-            <li>
-                <a class="nav-link" href="{% url 'carrito' %}">
-                    <i class="bi bi-cart"></i> Carrito
+    <div class="nav-container">
+        <a href="{% url 'inicio' %}" class="nav-brand">ASICS Store</a>
+        
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="{% url 'inicio' %}" class="nav-link">Inicio</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'tienda' %}" class="nav-link">Tienda</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'sobre_nosotros' %}" class="nav-link">Sobre Nosotros</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'contacto' %}" class="nav-link">Contacto</a>
+            </li>
+            
+            <li class="nav-item">
+                <a href="{% url 'carrito' %}" class="nav-link">
+                    Carrito
                     {% if carrito_count > 0 %}
-                    <span class="badge bg-danger carrito-count">{{ carrito_count }}</span>
-                    {% else %}
-                    <span class="badge bg-danger carrito-count" style="display: none;">0</span>
+                    <span class="cart-badge">{{ carrito_count }}</span>
                     {% endif %}
                 </a>
             </li>
+            
+            {% if user.is_authenticated %}
+            <li class="nav-item nav-dropdown">
+                <a href="#" class="nav-link">{{ user.username }}</a>
+                <div class="dropdown-menu">
+                    {% if user.is_staff %}
+                    <a href="{% url 'admin_dashboard' %}" class="dropdown-item">Panel Admin</a>
+                    <div class="dropdown-divider"></div>
+                    {% endif %}
+                    <a href="{% url 'logout' %}" class="dropdown-item">Cerrar Sesión</a>
+                </div>
+            </li>
+            {% else %}
+            <li class="nav-item">
+                <a href="{% url 'login' %}" class="nav-link">Iniciar Sesión</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'registro' %}" class="nav-link">Registro</a>
+            </li>
+            {% endif %}
         </ul>
     </div>
 </nav>

@@ -1,73 +1,80 @@
 {% extends 'store/base.html' %}
 
-{% block title %}¡Compra Confirmada! - ASICS Store{% endblock %}
-
-{% block content %}
+{% block extra_css %}
 <style>
-    .confirmacion-container {
-        max-width: 800px;
-        margin: 4rem auto;
-        padding: 3rem;
-        background-color: #ffffff;
-        border-radius: 12px;
+    .confirmation-container {
         text-align: center;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        padding: 80px 20px;
+        background-color: #fff;
+        margin-top: 40px;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
     }
-    
-    .confirmacion-container h1 {
-        color: #2ecc71;
-        font-size: 2.5rem;
-        margin-bottom: 1rem;
+
+    .confirmation-icon {
+        font-size: 6rem;
+        color: #28a745; /* Verde de éxito */
+        line-height: 1;
     }
-    
-    .confirmacion-container p {
+
+    .confirmation-container h1 {
+        font-size: 2.8rem;
+        margin-top: 20px;
+        margin-bottom: 15px;
+        color: #000;
+    }
+
+    .confirmation-container p {
+        font-size: 1.2rem;
         color: #555;
-        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto 30px auto;
     }
-    
-    .orden-info {
-        margin: 2rem 0;
-        padding: 1.5rem;
-        background-color: #f8f9fa;
-        border-left: 5px solid #2ecc71;
-        text-align: left;
-        border-radius: 8px;
-    }
-    
-    .orden-info strong {
-        color: #333;
-    }
-    
-    .btn-tienda {
+
+    .confirmation-actions a {
         display: inline-block;
-        margin-top: 2rem;
-        padding: 0.8rem 2rem;
-        background-color: #000;
-        color: #fff;
-        text-decoration: none;
-        border-radius: 8px;
-        font-weight: 600;
-        transition: background-color 0.3s;
+        margin: 0 10px;
+        padding: 15px 30px;
+        border-radius: 5px;
+        font-weight: bold;
+        transition: transform 0.3s, background-color 0.3s;
+    }
+
+    .confirmation-actions .shop-more {
+        background-color: #000000;
+        color: white;
+    }
+
+    .confirmation-actions .view-orders {
+        background-color: transparent;
+        color: #000000;
+        border: 2px solid #000000;
     }
     
-    .btn-tienda:hover {
+    .confirmation-actions a:hover {
+        transform: translateY(-3px);
+    }
+    
+    .confirmation-actions .shop-more:hover {
         background-color: #333;
     }
-</style>
 
-<div class="confirmacion-container">
-    <h1><i class="bi bi-check-circle-fill"></i> ¡Gracias por tu compra!</h1>
-    <p>Hemos recibido tu pedido y lo estamos procesando. Recibirás un correo electrónico con los detalles pronto.</p>
-    
-    <div class="orden-info">
-        <p><strong>Número de Orden:</strong> #{{ orden.id }}</p>
-        <p><strong>Fecha:</strong> {{ orden.fecha|date:"d/m/Y H:i" }}</p>
-        <p><strong>Total Pagado:</strong> ${{ orden.total }}</p>
-        <p><strong>Dirección de Envío:</strong> {{ orden.direccion_envio }}</p>
+    .confirmation-actions .view-orders:hover {
+        background-color: #000000;
+        color: white;
+    }
+
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="confirmation-container">
+    <div class="confirmation-icon">✔</div>
+    <h1>¡Gracias por tu compra!</h1>
+    <p>Hemos recibido tu pedido y lo estamos procesando. Recibirás un correo electrónico de confirmación en breve con los detalles de tu orden.</p>
+    <div class="confirmation-actions">
+        <a href="{% url 'tienda' %}" class="shop-more">Seguir Comprando</a>
+        <a href="{% url 'mi_cuenta' %}" class="view-orders">Ver Mis Pedidos</a>
     </div>
-    
-    <p>Puedes revisar el estado de tus pedidos en tu panel de usuario.</p>
-    
-    <a href="{% url 'tienda' %}" class="btn-tienda">Seguir Comprando</a>
 </div>
 {% endblock %}

@@ -1,23 +1,68 @@
 {% extends 'store/admin/base_admin.html' %}
 
-{% block page_title %}Eliminar Categoría{% endblock %}
-{% block page_subtitle %}Confirmar eliminación{% endblock %}
+{% block extra_admin_css %}
+<style>
+    .confirmation-container {
+        max-width: 600px;
+        background-color: #fff;
+        padding: 40px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        text-align: center;
+    }
+
+    .confirmation-container h2 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+    }
+    
+    .confirmation-container p {
+        font-size: 1.1rem;
+        color: #6c757d;
+        margin-bottom: 30px;
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .confirm-btn, .cancel-btn {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .confirm-btn {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    .cancel-btn {
+        background-color: #6c757d;
+        color: white;
+    }
+</style>
+{% endblock %}
 
 {% block admin_content %}
-<div class="row justify-content-center">
-    <div class="col-lg-6">
-        <div class="admin-card text-center">
-            <h4>¿Estás seguro?</h4>
-            <p>Estás a punto de eliminar la categoría <strong>"{{ categoria.nombre }}"</strong>. Esta acción no se puede deshacer.</p>
-            
-            <form method="POST">
-                {% csrf_token %}
-                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
-                    <a href="{% url 'admin_categorias' %}" class="btn btn-outline-secondary">Cancelar</a>
-                    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
-                </div>
-            </form>
+<div class="content-header">
+    <h1>{{ titulo }}</h1>
+</div>
+
+<div class="confirmation-container">
+    <h2>¿Estás seguro?</h2>
+    <p>Estás a punto de eliminar la categoría: <strong>"{{ categoria.nombre }}"</strong>. Esta acción no se puede deshacer.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="confirm-btn">Sí, eliminar</button>
+            <a href="{% url 'admin_categorias_listar' %}" class="cancel-btn">Cancelar</a>
         </div>
-    </div>
+    </form>
 </div>
 {% endblock %}

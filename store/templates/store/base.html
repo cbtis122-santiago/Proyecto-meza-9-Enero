@@ -3,129 +3,279 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}ASICS Store{% endblock %}</title>
+    <title>{{ titulo }}</title>
     <style>
-        /* Estilos generales */
-        * {
+        /* Estilos Generales */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: Arial, sans-serif;
             background-color: #f5f5f5;
             color: #333;
         }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s;
+        }
+
         .container {
-            width: 90%;
             max-width: 1200px;
             margin: 0 auto;
+            padding: 20px;
         }
-        /* Navbar */
+
+        /* Header y Navbar */
         .navbar {
-            background-color: #000;
-            color: #fff;
-            padding: 1rem 0;
-        }
-        .navbar .container {
+            background-color: #000000;
+            color: white;
+            padding: 15px 30px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
         }
-        .navbar-brand {
-            font-size: 1.5rem;
+
+        .navbar .logo a {
+            font-size: 24px;
             font-weight: bold;
-            color: #fff;
-            text-decoration: none;
+            color: white;
         }
-        .navbar-nav {
-            display: flex;
+
+        .navbar .logo .asics-red {
+            color: #FF0000;
+        }
+
+        .navbar .nav-links {
             list-style: none;
-        }
-        .navbar-nav li {
-            margin-left: 1rem;
-        }
-        .navbar-nav a {
-            color: #fff;
-            text-decoration: none;
-            padding: 0.5rem 1rem;
-        }
-        .navbar-nav a:hover {
-            background-color: #333;
-            border-radius: 4px;
-        }
-        /* Footer */
-        footer {
-            background-color: #000;
-            color: #fff;
-            padding: 2rem 0;
-            margin-top: 2rem;
-        }
-        .footer-content {
+            margin: 0;
+            padding: 0;
             display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
         }
-        .footer-section {
-            flex: 1;
-            min-width: 250px;
-            margin-bottom: 1rem;
+
+        .navbar .nav-links li {
+            margin-left: 25px;
         }
-        .footer-section h3 {
-            margin-bottom: 1rem;
-            color: #fff;
+
+        .navbar .nav-links a {
+            color: white;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 5px;
         }
-        .footer-section p {
-            line-height: 1.6;
+
+        .navbar .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FF0000;
+            transition: width 0.3s ease;
         }
+
+        .navbar .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .navbar .nav-icons a {
+            margin-left: 20px;
+            font-size: 18px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #000000;
+            color: #ccc;
+            padding: 50px 0;
+            margin-top: 50px;
+        }
+
+        .footer .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer h4 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #FF0000;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer ul a {
+            color: #ccc;
+            transition: color 0.3s;
+        }
+
+        .footer ul a:hover {
+            color: white;
+        }
+
+        .footer .social-icons a {
+            font-size: 24px;
+            margin-right: 15px;
+            color: #ccc;
+        }
+        .footer .social-icons a:hover {
+            color: #FF0000;
+        }
+
         .footer-bottom {
             text-align: center;
-            margin-top: 2rem;
-            padding-top: 1rem;
+            margin-top: 40px;
+            padding-top: 20px;
             border-top: 1px solid #444;
+            font-size: 14px;
         }
-        /* Mensajes */
+        
+        /* Mensajes de Django */
         .messages {
             list-style: none;
-            padding: 1rem;
+            padding: 0;
+            margin: 0 0 20px 0;
         }
         .messages li {
-            padding: 0.5rem;
-            margin-bottom: 0.5rem;
-            border-radius: 4px;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: 500;
         }
-        .success {
+        .messages .success {
             background-color: #d4edda;
             color: #155724;
+            border: 1px solid #c3e6cb;
         }
-        .error {
-            background-color: #f8d7da;
-            color: #721c24;
-        }
-        .info {
+        .messages .info {
             background-color: #d1ecf1;
             color: #0c5460;
+            border: 1px solid #bee5eb;
         }
+        .messages .warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        .messages .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
     </style>
     {% block extra_css %}{% endblock %}
 </head>
 <body>
-    {% include 'store/partials/navbar.html' %}
-    
-    <main class="container">
-        {% if messages %}
-        <ul class="messages">
-            {% for message in messages %}
-            <li class="{{ message.tags }}">{{ message }}</li>
-            {% endfor %}
-        </ul>
-        {% endif %}
-        
-        {% block content %}{% endblock %}
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="{% url 'inicio' %}">ASICS<span class="asics-red">.</span></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{% url 'inicio' %}">Inicio</a></li>
+                <li><a href="{% url 'tienda' %}">Tienda</a></li>
+                <li><a href="{% url 'sobre_nosotros' %}">Sobre Nosotros</a></li>
+                <li><a href="{% url 'contacto' %}">Contacto</a></li>
+            </ul>
+            <div class="nav-icons">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'mi_cuenta' %}" title="Mi Cuenta">👤</a>
+                    <a href="{% url 'logout' %}" title="Cerrar Sesión">↪️</a>
+                    {% if user.is_staff %}
+                        <a href="{% url 'admin_dashboard' %}" title="Admin">⚙️</a>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'login' %}" title="Iniciar Sesión">🔑</a>
+                    <a href="{% url 'registro' %}" title="Registrarse">📝</a>
+                {% endif %}
+                <a href="{% url 'ver_carrito' %}" title="Carrito">🛒</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li class="{{ message.tags }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            {% block content %}
+            {% endblock %}
+        </div>
     </main>
-    
-    {% include 'store/partials/footer.html' %}
-    
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div>
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="{% url 'inicio' %}">Inicio</a></li>
+                    <li><a href="{% url 'tienda' %}">Tienda</a></li>
+                    <li><a href="{% url 'sobre_nosotros' %}">Sobre Nosotros</a></li>
+                    <li><a href="{% url 'contacto' %}">Contacto</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Mi Cuenta</h4>
+                <ul>
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'mi_cuenta' %}">Mis Pedidos</a></li>
+                        <li><a href="{% url 'ver_carrito' %}">Ver Carrito</a></li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}">Iniciar Sesión</a></li>
+                        <li><a href="{% url 'registro' %}">Registrarse</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            <div>
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="#">Preguntas Frecuentes</a></li>
+                    <li><a href="#">Política de Devoluciones</a></li>
+                    <li><a href="#">Términos de Servicio</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <a href="#">📘</a>
+                    <a href="#">📸</a>
+                    <a href="#">🐦</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; {% now "Y" %} ASICS Store. Todos los derechos reservados.</p>
+            <p>Proyecto Escolar - Santiago Carrasco</p>
+        </div>
+    </footer>
+
     {% block extra_js %}{% endblock %}
+
 </body>
 </html>

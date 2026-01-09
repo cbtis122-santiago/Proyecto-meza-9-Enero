@@ -1,53 +1,78 @@
 {% extends 'store/admin/base_admin.html' %}
 
-{% block page_title %}Usuarios{% endblock %}
-{% block page_subtitle %}Gestión de usuarios del sistema{% endblock %}
+{% block extra_admin_css %}
+<style>
+    .admin-table-container {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
+
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .admin-table thead {
+        background-color: #f1f1f1;
+    }
+
+    .admin-table th, .admin-table td {
+        padding: 15px 20px;
+        text-align: left;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .admin-table th {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .admin-table tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .is-staff-icon {
+        font-size: 1.2rem;
+    }
+    .is-staff-icon.true { color: #28a745; } /* Verde para sí */
+    .is-staff-icon.false { color: #dc3545; } /* Rojo para no */
+
+</style>
+{% endblock %}
 
 {% block admin_content %}
-<div class="admin-card">
-    <div class="table-responsive">
-        <table class="admin-table">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Usuario</th>
-                    <th>Email</th>
-                    <th>Es Staff</th>
-                    <th>Activo</th>
-                    <th>Fecha de Registro</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for usuario in usuarios %}
-                <tr>
-                    <td>{{ usuario.id }}</td>
-                    <td>{{ usuario.username }}</td>
-                    <td>{{ usuario.email }}</td>
-                    <td>
-                        {% if usuario.is_staff %}
-                            <i class="fas fa-check-circle text-success"></i> Sí
-                        {% else %}
-                            <i class="fas fa-times-circle text-danger"></i> No
-                        {% endif %}
-                    </td>
-                    <td>
-                        {% if usuario.is_active %}
-                            <i class="fas fa-check-circle text-success"></i> Sí
-                        {% else %}
-                            <i class="fas fa-times-circle text-danger"></i> No
-                        {% endif %}
-                    </td>
-                    <td>{{ usuario.date_joined|date:"d/m/Y" }}</td>
-                </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="6" class="text-center py-5">
-                        No hay usuarios registrados.
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+<div class="content-header">
+    <h1>{{ titulo }}</h1>
+</div>
+
+<div class="admin-table-container">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Email</th>
+                <th>Fecha de Registro</th>
+                <th>Es Staff</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for usuario in usuarios %}
+            <tr>
+                <td>{{ usuario.id }}</td>
+                <td>{{ usuario.username }}</td>
+                <td>{{ usuario.email }}</td>
+                <td>{{ usuario.date_joined|date:"d/m/Y" }}</td>
+                <td>
+                    <span class="is-staff-icon {{ usuario.is_staff|lower }}">
+                        {% if usuario.is_staff %}✓{% else %}✗{% endif %}
+                    </span>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
 </div>
 {% endblock %}

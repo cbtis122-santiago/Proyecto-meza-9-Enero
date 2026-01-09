@@ -1,419 +1,257 @@
 {% extends 'store/base.html' %}
-{% load static %}
 
-{% block title %}Carrito de Compras - ASICS Store{% endblock %}
-
-{% block content %}
+{% block extra_css %}
 <style>
-    /* ===== ESTILOS PARA EL CARRITO ===== */
-    .carrito-container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 2rem;
-    }
-    
-    .carrito-header {
-        background: linear-gradient(135deg, #000000, #333333);
-        color: white;
-        padding: 2rem;
-        border-radius: 12px;
-        margin-bottom: 2rem;
-    }
-    
-    .carrito-header h1 {
-        font-size: 2.5rem;
-        margin-bottom: 0.5rem;
-    }
-    
-    .carrito-content {
-        display: grid;
-        grid-template-columns: 2fr 1fr;
-        gap: 2rem;
-    }
-    
-    @media (max-width: 992px) {
-        .carrito-content {
-            grid-template-columns: 1fr;
-        }
-    }
-    
-    /* ===== ITEMS DEL CARRITO ===== */
-    .carrito-items {
-        background: white;
-        border-radius: 12px;
-        padding: 1.5rem;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-    
-    .carrito-item {
-        display: grid;
-        grid-template-columns: 120px 1fr auto;
-        gap: 1.5rem;
-        padding: 1.5rem 0;
-        border-bottom: 1px solid #eee;
-        align-items: center;
-    }
-    
-    .carrito-item:last-child {
-        border-bottom: none;
-    }
-    
-    .carrito-item-imagen {
-        width: 120px;
-        height: 120px;
-        object-fit: cover;
-        border-radius: 8px;
-    }
-    
-    .carrito-item-info h3 {
-        margin: 0 0 0.5rem 0;
-        font-size: 1.2rem;
-        color: #2c3e50;
-    }
-    
-    .carrito-item-categoria {
-        color: #7f8c8d;
-        font-size: 0.9rem;
-        margin-bottom: 0.5rem;
-    }
-    
-    .carrito-item-precio-unitario {
-        font-weight: 600;
-        color: #000;
-        margin-bottom: 1rem;
-    }
-    
-    .carrito-item-cantidad {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-    }
-    
-    .cantidad-btn {
-        background: #f8f9fa;
-        border: 1px solid #dee2e6;
-        width: 35px;
-        height: 35px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: all 0.3s;
-    }
-    
-    .cantidad-btn:hover {
-        background: #e9ecef;
-        border-color: #000;
-    }
-    
-    .cantidad-input {
-        width: 60px;
+    .cart-header {
         text-align: center;
-        padding: 0.5rem;
-        border: 1px solid #dee2e6;
-        border-radius: 6px;
+        padding: 40px 20px;
+        background-color: #eee;
+        margin-bottom: 40px;
+    }
+
+    .cart-header h1 {
+        font-size: 3rem;
+        margin: 0;
+    }
+
+    .cart-container {
+        width: 100%;
+    }
+
+    .cart-table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #fff;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .cart-table thead {
+        background-color: #000000;
+        color: white;
+    }
+
+    .cart-table th, .cart-table td {
+        padding: 20px;
+        text-align: left;
+    }
+
+    .cart-table th {
         font-weight: 600;
     }
     
-    .eliminar-item {
-        background: none;
-        border: none;
-        color: #dc3545;
-        cursor: pointer;
-        padding: 0.5rem;
-        border-radius: 6px;
-        transition: background 0.3s;
-    }
-    
-    .eliminar-item:hover {
-        background: rgba(220, 53, 69, 0.1);
-    }
-    
-    .carrito-item-total {
-        text-align: right;
-        min-width: 150px;
-    }
-    
-    .carrito-item-subtotal {
-        font-size: 1.3rem;
-        font-weight: 700;
-        color: #000;
-        margin-bottom: 0.5rem;
-    }
-    
-    /* ===== RESUMEN DEL CARRITO ===== */
-    .carrito-resumen {
-        background: white;
-        border-radius: 12px;
-        padding: 1.5rem;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        height: fit-content;
-        position: sticky;
-        top: 2rem;
-    }
-    
-    .resumen-header {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: #2c3e50;
-        margin-bottom: 1.5rem;
-        padding-bottom: 1rem;
-        border-bottom: 2px solid #f0f0f0;
-    }
-    
-    .resumen-linea {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 1rem;
-        padding-bottom: 1rem;
+    .cart-table tbody tr {
         border-bottom: 1px solid #f0f0f0;
     }
-    
-    .resumen-total {
-        font-size: 1.8rem;
-        font-weight: 800;
-        color: #000;
-        border-bottom: none;
-        padding-top: 1rem;
-        margin-top: 1rem;
-        border-top: 2px solid #f0f0f0;
-    }
-    
-    .btn-finalizar {
-        display: block;
-        width: 100%;
-        background: #000;
-        color: white;
-        border: none;
-        padding: 1rem;
-        border-radius: 8px;
-        font-size: 1.1rem;
-        font-weight: 600;
-        margin-top: 1.5rem;
-        cursor: pointer;
-        transition: all 0.3s;
-        text-align: center;
-        text-decoration: none;
-    }
-    
-    .btn-finalizar:hover {
-        background: #333;
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    }
-    
-    .btn-seguir-comprando {
-        display: block;
-        width: 100%;
-        background: white;
-        color: #000;
-        border: 2px solid #000;
-        padding: 1rem;
-        border-radius: 8px;
-        font-size: 1.1rem;
-        font-weight: 600;
-        margin-top: 1rem;
-        cursor: pointer;
-        transition: all 0.3s;
-        text-align: center;
-        text-decoration: none;
-    }
-    
-    .btn-seguir-comprando:hover {
-        background: #000;
-        color: white;
-    }
-    
-    /* ===== CARRITO VACÍO ===== */
-    .carrito-vacio {
-        grid-column: 1 / -1;
-        text-align: center;
-        padding: 4rem 2rem;
-        background: white;
-        border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-    
-    .carrito-vacio-icono {
-        font-size: 4rem;
-        color: #ddd;
-        margin-bottom: 1.5rem;
-    }
-    
-    .carrito-vacio h2 {
-        color: #2c3e50;
-        margin-bottom: 1rem;
-    }
-    
-    .carrito-vacio p {
-        color: #7f8c8d;
-        margin-bottom: 2rem;
-        max-width: 500px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-</style>
 
-<div class="carrito-container">
-    <div class="carrito-header">
-        <h1>🛒 Tu Carrito de Compras</h1>
-        <p class="lead">Revisa tus productos antes de finalizar la compra</p>
-    </div>
+    .cart-table tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .product-item {
+        display: flex;
+        align-items: center;
+    }
+
+    .product-item img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 5px;
+        margin-right: 20px;
+    }
+
+    .product-item .product-info h4 {
+        margin: 0;
+        font-size: 1.1rem;
+    }
+    .product-item .product-info .product-category {
+        font-size: 0.9rem;
+        color: #777;
+    }
+
+    .quantity-form input {
+        width: 60px;
+        padding: 8px;
+        text-align: center;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
     
-    {% if productos %}
-    <div class="carrito-content">
-        <!-- ITEMS DEL CARRITO -->
-        <div class="carrito-items">
-            {% for item in productos %}
-            <div class="carrito-item" id="item-{{ item.producto.id }}">
-                <!-- Imagen del producto -->
-                <div>
-                    {% if item.producto.imagen %}
-                    <img src="{{ item.producto.imagen.url }}" alt="{{ item.producto.nombre }}" class="carrito-item-imagen">
-                    {% else %}
-                    <img src="https://via.placeholder.com/120x120?text=ASICS" alt="{{ item.producto.nombre }}" class="carrito-item-imagen">
-                    {% endif %}
-                </div>
-                
-                <!-- Información del producto -->
-                <div class="carrito-item-info">
-                    <h3>{{ item.producto.nombre }}</h3>
-                    <div class="carrito-item-categoria">{{ item.producto.categoria.nombre }}</div>
-                    <div class="carrito-item-precio-unitario">${{ item.producto.precio }} c/u</div>
-                    
-                    <!-- Control de cantidad -->
-                    <div class="carrito-item-cantidad">
-                        <button class="cantidad-btn" onclick="actualizarCantidad({{ item.producto.id }}, {{ item.cantidad|add:"-1" }})">-</button>
-                        <input type="number" class="cantidad-input" id="cantidad-{{ item.producto.id }}" 
-                               value="{{ item.cantidad }}" min="1" max="{{ item.producto.stock }}"
-                               onchange="actualizarCantidad({{ item.producto.id }}, this.value)">
-                        <button class="cantidad-btn" onclick="actualizarCantidad({{ item.producto.id }}, {{ item.cantidad|add:"1" }})">+</button>
-                        
-                        <button class="eliminar-item" onclick="eliminarItem({{ item.producto.id }})">
-                            <i class="bi bi-trash me-1"></i>Eliminar
-                        </button>
-                    </div>
-                </div>
-                
-                <!-- Subtotal -->
-                <div class="carrito-item-total">
-                    <div class="carrito-item-subtotal">${{ item.subtotal }}</div>
-                    <div class="text-muted small">{{ item.cantidad }} x ${{ item.producto.precio }}</div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-        
-        <!-- RESUMEN DEL CARRITO -->
-        <div class="carrito-resumen">
-            <h2 class="resumen-header">Resumen de Compra</h2>
-            
-            <div class="resumen-linea">
-                <span>Subtotal:</span>
-                <span id="subtotal">${{ total }}</span>
-            </div>
-            
-            <div class="resumen-linea">
-                <span>IVA (16%):</span>
-                <span id="iva">${{ iva }}</span>
-            </div>
-            
-            <div class="resumen-linea resumen-total">
-                <span>Total:</span>
-                <span id="total_con_iva">${{ total_con_iva }}</span>
-            </div>
-            
-            <a href="{% url 'checkout' %}" class="btn-finalizar">
-                <i class="bi bi-lock-fill me-2"></i>Finalizar Compra
-            </a>
-            
-            <a href="{% url 'tienda' %}" class="btn-seguir-comprando">
-                <i class="bi bi-arrow-left me-2"></i>Seguir Comprando
-            </a>
-            
-            <div class="mt-3 text-center">
-                <small class="text-muted">
-                    <i class="bi bi-shield-check me-1"></i>
-                    Compra 100% segura. Datos protegidos.
-                </small>
-            </div>
-        </div>
-    </div>
+    .remove-btn {
+        color: #FF0000;
+        font-size: 1.5rem;
+        text-decoration: none;
+    }
+
+    .cart-summary {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-top: 30px;
+        gap: 30px;
+    }
     
+    .empty-cart {
+        text-align: center;
+        padding: 80px 20px;
+        background-color: #fff;
+        border-radius: 8px;
+    }
+
+    .empty-cart h2 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+    
+    .empty-cart .shop-btn {
+        background-color: #FF0000;
+        color: white;
+        padding: 15px 30px;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+    
+    .cart-totals {
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .cart-totals h3 {
+        font-size: 1.8rem;
+        margin-top: 0;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #f0f0f0;
+        padding-bottom: 10px;
+    }
+
+    .totals-table {
+        width: 100%;
+    }
+    
+    .totals-table td {
+        padding: 10px 0;
+    }
+    
+    .totals-table .label {
+        font-weight: 500;
+    }
+    
+    .totals-table .value {
+        text-align: right;
+        font-weight: 600;
+    }
+
+    .totals-table .grand-total .value {
+        font-size: 1.4rem;
+        color: #FF0000;
+    }
+
+    .checkout-btn-container {
+        margin-top: 30px;
+    }
+
+    .checkout-btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        background-color: #FF0000;
+        color: white;
+        padding: 18px;
+        border-radius: 5px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+
+    .checkout-btn:hover {
+        background-color: #cc0000;
+    }
+
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="cart-header">
+    <h1>{{ titulo }}</h1>
+</div>
+
+<div class="cart-container">
+    {% if items_del_carrito %}
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Cantidad</th>
+                    <th>Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items_del_carrito %}
+                <tr>
+                    <td>
+                        <div class="product-item">
+                            <img src="{% if item.producto.imagen %}{{ item.producto.imagen.url }}{% endif %}" alt="{{ item.producto.nombre }}">
+                            <div class="product-info">
+                                <h4><a href="{% url 'detalle_producto' item.producto.id %}">{{ item.producto.nombre }}</a></h4>
+                                <span class="product-category">{{ item.producto.categoria.nombre }}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${{ item.producto.precio|floatformat:2 }}</td>
+                    <td>
+                        <form action="{% url 'actualizar_carrito' item.producto.id %}" method="post" class="quantity-form">
+                            {% csrf_token %}
+                            <input type="number" name="cantidad" value="{{ item.cantidad }}" min="1">
+                            <button type="submit">Actualizar</button>
+                        </form>
+                    </td>
+                    <td>${{ item.total_item|floatformat:2 }}</td>
+                    <td>
+                        <a href="{% url 'eliminar_del_carrito' item.producto.id %}" class="remove-btn" title="Eliminar del carrito">×</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="cart-summary">
+            <div></div> {# Columna vacía para alinear el resumen a la derecha #}
+            <div class="cart-totals">
+                <h3>Resumen del Pedido</h3>
+                <table class="totals-table">
+                    <tbody>
+                        <tr>
+                            <td class="label">Subtotal</td>
+                            <td class="value">${{ subtotal|floatformat:2 }}</td>
+                        </tr>
+                        <tr>
+                            <td class="label">IVA (16%)</td>
+                            <td class="value">${{ iva|floatformat:2 }}</td>
+                        </tr>
+                        <tr class="grand-total">
+                            <td class="label">Total</td>
+                            <td class="value">${{ total|floatformat:2 }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="checkout-btn-container">
+                    <a href="{% url 'checkout' %}" class="checkout-btn">Proceder al Pago</a>
+                </div>
+            </div>
+        </div>
+
     {% else %}
-    <!-- CARRITO VACÍO -->
-    <div class="carrito-vacio">
-        <div class="carrito-vacio-icono">🛒</div>
-        <h2>Tu carrito está vacío</h2>
-        <p>Aún no has agregado productos a tu carrito. ¡Explora nuestra tienda y descubre los mejores productos ASICS!</p>
-        <a href="{% url 'tienda' %}" class="btn-finalizar" style="max-width: 300px; margin: 0 auto;">
-            <i class="bi bi-shop me-2"></i>Ir a la Tienda
-        </a>
-    </div>
+        <div class="empty-cart">
+            <h2>Tu carrito está vacío.</h2>
+            <p>Parece que no has añadido nada a tu carrito. ¡Explora nuestros productos!</p>
+            <a href="{% url 'tienda' %}" class="shop-btn">Ir a la Tienda</a>
+        </div>
     {% endif %}
 </div>
 
-<script>
-    const csrftoken = '{{ csrf_token }}';
-
-    function actualizarCantidad(productoId, nuevaCantidad) {
-        if (nuevaCantidad < 0) return;
-
-        fetch(`/actualizar-cantidad-carrito/${productoId}/`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRFToken': csrftoken
-            },
-            body: JSON.stringify({
-                cantidad: parseInt(nuevaCantidad)
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                if (nuevaCantidad == 0) {
-                    eliminarItemVisual(productoId, data.carrito_count);
-                } else {
-                    document.getElementById(`cantidad-${productoId}`).value = nuevaCantidad;
-                    // Recargar para actualizar todos los totales y mensajes de forma simple
-                    location.reload(); 
-                }
-            } else {
-                alert(data.error);
-                // Si hay error, recargar para restaurar el valor original
-                location.reload();
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            location.reload();
-        });
-    }
-
-    function eliminarItem(productoId) {
-        if (confirm('¿Estás seguro de eliminar este producto del carrito?')) {
-            actualizarCantidad(productoId, 0);
-        }
-    }
-    
-    function eliminarItemVisual(productoId, carritoCount) {
-        const itemElement = document.getElementById(`item-${productoId}`);
-        if (itemElement) {
-            itemElement.remove();
-        }
-
-        document.querySelectorAll('.carrito-count').forEach(el => {
-            el.textContent = carritoCount;
-        });
-
-        if (carritoCount === 0) {
-            location.reload();
-        } else {
-            // Si no es el último item, recargar para actualizar el resumen de compra
-            location.reload(); 
-        }
-    }
-</script>
 {% endblock %}
