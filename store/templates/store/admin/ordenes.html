@@ -1,0 +1,43 @@
+{% extends 'store/admin/base.html' %}
+
+{% block page_title %}Órdenes{% endblock %}
+{% block page_subtitle %}Revisa y gestiona las órdenes de tus clientes{% endblock %}
+
+{% block admin_content %}
+<div class="admin-card">
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID Orden</th>
+                    <th>Cliente</th>
+                    <th>Fecha</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for orden in ordenes %}
+                <tr>
+                    <td>{{ orden.id }}</td>
+                    <td>{{ orden.cliente.user.username }}</td>
+                    <td>{{ orden.fecha_orden|date:"d/m/Y H:i" }}</td>
+                    <td>${{ orden.total|floatformat:2 }}</td>
+                    <td>{{ orden.get_estado_display }}</td>
+                    <td>
+                        <a href="{% url 'detalle_orden_admin' orden.id %}" class="btn btn-sm btn-info">Ver Detalles</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 2rem;">
+                        No hay órdenes registradas.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
