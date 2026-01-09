@@ -4,161 +4,409 @@
 
 {% block content %}
 <style>
+    /* ===== ESTILOS PARA CHECKOUT ===== */
     .checkout-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+    
+    .checkout-header {
+        background: linear-gradient(135deg, #000000, #333333);
+        color: white;
+        padding: 2rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+    }
+    
+    .checkout-content {
         display: grid;
-        grid-template-columns: 2fr 1fr;
+        grid-template-columns: 1fr 1fr;
         gap: 2rem;
     }
-    @media (max-width: 768px) {
-        .checkout-container {
+    
+    @media (max-width: 992px) {
+        .checkout-content {
             grid-template-columns: 1fr;
         }
     }
-    .checkout-form {
-        background-color: #fff;
-        border-radius: 8px;
-        padding: 1rem;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    
+    /* ===== FORMULARIO ===== */
+    .checkout-form-container {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
-    .checkout-resumen {
-        background-color: #fff;
-        border-radius: 8px;
-        padding: 1rem;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        height: fit-content;
+    
+    .form-section {
+        margin-bottom: 2rem;
     }
-    .form-group {
+    
+    .form-section h3 {
+        color: #2c3e50;
         margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #f0f0f0;
     }
+    
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
     .form-group label {
         display: block;
         margin-bottom: 0.5rem;
-        font-weight: bold;
+        font-weight: 600;
+        color: #2c3e50;
     }
-    .form-group input, .form-group select, .form-group textarea {
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
         width: 100%;
-        padding: 0.5rem;
-        border: 1px solid #ccc;
-        border-radius: 4px;
+        padding: 0.8rem;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
     }
-    .resumen-item {
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        border-color: #000;
+        outline: none;
+    }
+    
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+    
+    /* ===== TARJETA DE CRÉDITO ===== */
+    .tarjeta-container {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 12px;
+        padding: 1.5rem;
+        color: white;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    .tarjeta-numero {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+        margin: 1rem 0;
+        font-family: 'Courier New', monospace;
+    }
+    
+    .tarjeta-info {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+    }
+    
+    /* ===== RESUMEN ===== */
+    .checkout-resumen {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        height: fit-content;
+        position: sticky;
+        top: 2rem;
+    }
+    
+    .resumen-producto {
+        display: flex;
+        justify-content: space-between;
+        padding: 1rem 0;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .resumen-totales {
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 2px solid #f0f0f0;
+    }
+    
+    .resumen-linea {
         display: flex;
         justify-content: space-between;
         margin-bottom: 1rem;
-        padding-bottom: 1rem;
-        border-bottom: 1px solid #eee;
     }
+    
     .resumen-total {
-        font-size: 1.5rem;
-        font-weight: bold;
-        border-top: 2px solid #000;
-        padding-top: 1rem;
-        margin-top: 1rem;
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #000;
     }
-    .btn {
-        display: inline-block;
-        background-color: #000;
-        color: #fff;
-        padding: 0.75rem 1.5rem;
-        border-radius: 4px;
-        text-decoration: none;
-        border: none;
-        cursor: pointer;
+    
+    .btn-confirmar {
+        display: block;
         width: 100%;
-        text-align: center;
-        margin-top: 1rem;
+        background: #000;
+        color: white;
+        border: none;
+        padding: 1rem;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-top: 1.5rem;
+        cursor: pointer;
+        transition: all 0.3s;
     }
-    .btn:hover {
-        background-color: #333;
+    
+    .btn-confirmar:hover {
+        background: #333;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .tarjeta-ejemplo {
+        background: #f8f9fa;
+        border-left: 4px solid #3498db;
+        padding: 1rem;
+        border-radius: 4px;
+        margin-top: 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .tarjeta-ejemplo p {
+        margin: 0.5rem 0;
+        color: #666;
     }
 </style>
 
-<h1>Finalizar Compra</h1>
-
 <div class="checkout-container">
-    <div class="checkout-form">
-        <form method="post">
-            {% csrf_token %}
-            <h2>Información de Envío</h2>
-            <div class="form-group">
-                <label for="id_direccion_envio">Dirección de Envío:</label>
-                {{ form.direccion_envio }}
-            </div>
-            
-            <h2>Información de Pago</h2>
-            <div class="form-group">
-                <label for="id_metodo_pago">Método de Pago:</label>
-                {{ form.metodo_pago }}
-            </div>
-            
-            <div id="tarjeta-info" style="display: none;">
-                <div class="form-group">
-                    <label for="id_banco">Banco:</label>
-                    {{ form.banco }}
-                </div>
-                <div class="form-group">
-                    <label for="id_nombre_titular">Nombre del Titular:</label>
-                    {{ form.nombre_titular }}
-                </div>
-                <div class="form-group">
-                    <label for="id_numero_tarjeta">Número de Tarjeta:</label>
-                    {{ form.numero_tarjeta }}
-                </div>
-                <div class="form-group">
-                    <label for="id_cvv">CVV:</label>
-                    {{ form.cvv }}
-                </div>
-                <div class="form-group">
-                    <label for="id_fecha_expiracion">Fecha de Expiración (MM/AAAA):</label>
-                    {{ form.fecha_expiracion }}
-                </div>
-            </div>
-            
-            <button type="submit" class="btn">Confirmar Compra</button>
-        </form>
+    <div class="checkout-header">
+        <h1>💰 Finalizar Compra</h1>
+        <p class="lead">Completa tus datos para procesar el pedido</p>
     </div>
     
-    <div class="checkout-resumen">
-        <h2>Resumen de la Compra</h2>
-        {% for item in productos %}
-        <div class="resumen-item">
-            <div>
-                <strong>{{ item.producto.nombre }}</strong>
-                <p>{{ item.cantidad }} x ${{ item.producto.precio }}</p>
-            </div>
-            <div>${{ item.subtotal }}</div>
-        </div>
-        {% endfor %}
+    <form method="post" class="checkout-content">
+        {% csrf_token %}
         
-        <div class="resumen-item">
-            <span>Subtotal:</span>
-            <span>${{ total }}</span>
+        <!-- COLUMNA IZQUIERDA: FORMULARIO -->
+        <div class="checkout-form-container">
+            <!-- Información de Envío -->
+            <div class="form-section">
+                <h3>📦 Información de Envío</h3>
+                <div class="form-group">
+                    <label for="id_direccion_envio">Dirección Completa *</label>
+                    <textarea name="direccion_envio" id="id_direccion_envio" rows="3" required>{{ form.direccion_envio.value|default:'' }}</textarea>
+                </div>
+            </div>
+            
+            <!-- Método de Pago -->
+            <div class="form-section">
+                <h3>💳 Método de Pago</h3>
+                <div class="form-group">
+                    <label for="id_metodo_pago">Selecciona método de pago *</label>
+                    <select name="metodo_pago" id="id_metodo_pago" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="tarjeta" {% if form.metodo_pago.value == 'tarjeta' %}selected{% endif %}>Tarjeta de Crédito/Débito</option>
+                        <option value="transferencia" {% if form.metodo_pago.value == 'transferencia' %}selected{% endif %}>Transferencia Bancaria</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Información de Tarjeta (se muestra solo si se selecciona tarjeta) -->
+            <div id="tarjeta-info" style="display: {% if form.metodo_pago.value == 'tarjeta' %}block{% else %}none{% endif %};">
+                <div class="form-section">
+                    <h3>💳 Datos de la Tarjeta</h3>
+                    
+                    <!-- Ejemplo de tarjeta válida -->
+                    <div class="tarjeta-ejemplo">
+                        <p><strong>💡 Datos de ejemplo válidos:</strong></p>
+                        <p>• Número: <code>4242 4242 4242 4242</code></p>
+                        <p>• CVV: Cualquier 3 dígitos (ej: 123)</p>
+                        <p>• Fecha: Cualquier fecha futura (ej: 12/2025)</p>
+                    </div>
+                    
+                    <div class="tarjeta-container">
+                        <div>ASICS STORE</div>
+                        <div class="tarjeta-numero" id="tarjeta-preview">**** **** **** ****</div>
+                        <div class="tarjeta-info">
+                            <div>
+                                <div>TITULAR</div>
+                                <div id="nombre-preview">NOMBRE DEL TITULAR</div>
+                            </div>
+                            <div>
+                                <div>EXPIRA</div>
+                                <div id="fecha-preview">MM/AA</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_banco">Banco Emisor</label>
+                            <input type="text" name="banco" id="id_banco" value="{{ form.banco.value|default:'' }}" placeholder="Ej: Banco Santander">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="id_nombre_titular">Nombre del Titular *</label>
+                            <input type="text" name="nombre_titular" id="id_nombre_titular" value="{{ form.nombre_titular.value|default:'' }}" placeholder="Como aparece en la tarjeta" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="id_numero_tarjeta">Número de Tarjeta *</label>
+                        <input type="text" name="numero_tarjeta" id="id_numero_tarjeta" value="{{ form.numero_tarjeta.value|default:'' }}" placeholder="4242 4242 4242 4242" required maxlength="16" pattern="\d{16}">
+                        <small style="color: #666; font-size: 0.85rem;">Ingresa 16 dígitos sin espacios</small>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_cvv">CVV *</label>
+                            <input type="text" name="cvv" id="id_cvv" value="{{ form.cvv.value|default:'' }}" placeholder="123" required maxlength="3" pattern="\d{3}">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="id_fecha_expiracion">Fecha de Expiración *</label>
+                            <input type="text" name="fecha_expiracion" id="id_fecha_expiracion" value="{{ form.fecha_expiracion.value|default:'' }}" placeholder="MM/AAAA" required pattern="\d{2}/\d{4}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn-confirmar">
+                <i class="bi bi-lock-fill me-2"></i>Confirmar y Pagar ${{ total_con_iva }}
+            </button>
         </div>
-        <div class="resumen-item">
-            <span>IVA (16%):</span>
-            <span>${{ iva }}</span>
+        
+        <!-- COLUMNA DERECHA: RESUMEN -->
+        <div class="checkout-resumen">
+            <h3 style="margin-bottom: 1.5rem;">📋 Resumen de tu Pedido</h3>
+            
+            <!-- Productos -->
+            {% for item in productos %}
+            <div class="resumen-producto">
+                <div>
+                    <strong>{{ item.producto.nombre }}</strong>
+                    <div style="color: #666; font-size: 0.9rem;">{{ item.cantidad }} x ${{ item.producto.precio }}</div>
+                </div>
+                <div style="font-weight: 600;">${{ item.subtotal }}</div>
+            </div>
+            {% endfor %}
+            
+            <!-- Totales -->
+            <div class="resumen-totales">
+                <div class="resumen-linea">
+                    <span>Subtotal:</span>
+                    <span>${{ total }}</span>
+                </div>
+                
+                <div class="resumen-linea">
+                    <span>IVA (16%):</span>
+                    <span>${{ iva }}</span>
+                </div>
+                
+                <div class="resumen-linea resumen-total">
+                    <span>Total a Pagar:</span>
+                    <span>${{ total_con_iva }}</span>
+                </div>
+            </div>
+            
+            <!-- Información de seguridad -->
+            <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #eee;">
+                <div style="color: #28a745; font-weight: 600; margin-bottom: 0.5rem;">
+                    <i class="bi bi-shield-check me-1"></i>Compra 100% Segura
+                </div>
+                <div style="font-size: 0.9rem; color: #666;">
+                    Tus datos están protegidos con encriptación SSL. No almacenamos información de tu tarjeta.
+                </div>
+            </div>
         </div>
-        <div class="resumen-item resumen-total">
-            <span>Total:</span>
-            <span>${{ total_con_iva }}</span>
-        </div>
-    </div>
+    </form>
 </div>
 
 <script>
     // Mostrar/ocultar campos de tarjeta según método de pago
-    const metodoPago = document.querySelector('#id_metodo_pago');
-    const tarjetaInfo = document.getElementById('tarjeta-info');
-    
-    function toggleTarjetaInfo() {
-        if (metodoPago.value === 'tarjeta') {
-            tarjetaInfo.style.display = 'block';
-        } else {
-            tarjetaInfo.style.display = 'none';
+    document.addEventListener('DOMContentLoaded', function() {
+        const metodoPago = document.getElementById('id_metodo_pago');
+        const tarjetaInfo = document.getElementById('tarjeta-info');
+        
+        function toggleTarjetaInfo() {
+            if (metodoPago.value === 'tarjeta') {
+                tarjetaInfo.style.display = 'block';
+                // Hacer campos de tarjeta obligatorios
+                document.getElementById('id_nombre_titular').required = true;
+                document.getElementById('id_numero_tarjeta').required = true;
+                document.getElementById('id_cvv').required = true;
+                document.getElementById('id_fecha_expiracion').required = true;
+            } else {
+                tarjetaInfo.style.display = 'none';
+                // Hacer campos de tarjeta opcionales
+                document.getElementById('id_nombre_titular').required = false;
+                document.getElementById('id_numero_tarjeta').required = false;
+                document.getElementById('id_cvv').required = false;
+                document.getElementById('id_fecha_expiracion').required = false;
+            }
         }
-    }
-    
-    metodoPago.addEventListener('change', toggleTarjetaInfo);
-    toggleTarjetaInfo(); // Ejecutar al cargar
+        
+        metodoPago.addEventListener('change', toggleTarjetaInfo);
+        toggleTarjetaInfo(); // Ejecutar al cargar
+        
+        // Preview de tarjeta en tiempo real
+        document.getElementById('id_numero_tarjeta').addEventListener('input', function(e) {
+            let valor = e.target.value.replace(/\D/g, '');
+            if (valor.length > 16) valor = valor.substring(0, 16);
+            e.target.value = valor;
+            
+            // Actualizar preview
+            let preview = '**** **** **** ' + (valor.substring(12) || '****');
+            document.getElementById('tarjeta-preview').textContent = preview;
+        });
+        
+        document.getElementById('id_nombre_titular').addEventListener('input', function(e) {
+            document.getElementById('nombre-preview').textContent = e.target.value.toUpperCase() || 'NOMBRE DEL TITULAR';
+        });
+        
+        document.getElementById('id_fecha_expiracion').addEventListener('input', function(e) {
+            let valor = e.target.value;
+            // Formato automático MM/AAAA
+            if (valor.length === 2 && !valor.includes('/')) {
+                e.target.value = valor + '/';
+            }
+            document.getElementById('fecha-preview').textContent = valor || 'MM/AA';
+        });
+        
+        // Validar formulario antes de enviar
+        document.querySelector('form').addEventListener('submit', function(e) {
+            if (metodoPago.value === 'tarjeta') {
+                const numeroTarjeta = document.getElementById('id_numero_tarjeta').value;
+                const cvv = document.getElementById('id_cvv').value;
+                const fecha = document.getElementById('id_fecha_expiracion').value;
+                
+                // Validar número de tarjeta (ejemplo simple)
+                if (numeroTarjeta.length !== 16) {
+                    alert('El número de tarjeta debe tener 16 dígitos.');
+                    e.preventDefault();
+                    return;
+                }
+                
+                if (cvv.length !== 3) {
+                    alert('El CVV debe tener 3 dígitos.');
+                    e.preventDefault();
+                    return;
+                }
+                
+                if (!/^\d{2}\/\d{4}$/.test(fecha)) {
+                    alert('La fecha debe tener el formato MM/AAAA (ej: 12/2025).');
+                    e.preventDefault();
+                    return;
+                }
+            }
+            
+            // Confirmar compra
+            if (!confirm('¿Confirmas tu compra por ${{ total_con_iva }}?')) {
+                e.preventDefault();
+            }
+        });
+    });
 </script>
 {% endblock %}

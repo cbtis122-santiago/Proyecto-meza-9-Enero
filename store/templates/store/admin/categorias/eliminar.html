@@ -1,0 +1,23 @@
+{% extends 'store/admin/base_admin.html' %}
+
+{% block page_title %}Eliminar Categoría{% endblock %}
+{% block page_subtitle %}Confirmar eliminación{% endblock %}
+
+{% block admin_content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="admin-card text-center">
+            <h4>¿Estás seguro?</h4>
+            <p>Estás a punto de eliminar la categoría <strong>"{{ categoria.nombre }}"</strong>. Esta acción no se puede deshacer.</p>
+            
+            <form method="POST">
+                {% csrf_token %}
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <a href="{% url 'admin_categorias' %}" class="btn btn-outline-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

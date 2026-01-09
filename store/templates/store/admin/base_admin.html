@@ -1,107 +1,112 @@
 {% extends 'store/base.html' %}
+{% load static %}
 
-{% block title %}Panel de Administración - ASICS Store{% endblock %}
+{% block title %}
+{% if page_title %}{{ page_title }} - {% endif %}Panel Admin - ASICS Store
+{% endblock %}
 
-{% block content %}
+{% block extra_css %}
 <style>
-    .admin-container {
-        display: grid;
-        grid-template-columns: 250px 1fr;
-        gap: 2rem;
+    body {
+        background-color: #f8f9fa;
+    }
+    .admin-main {
+        display: flex;
+        min-height: calc(100vh - 56px);
     }
     .admin-sidebar {
-        background-color: #000;
-        color: #fff;
-        border-radius: 8px;
-        padding: 1rem;
-        height: fit-content;
+        width: 250px;
+        background-color: #343a40;
+        color: white;
+        position: fixed;
+        top: 56px; /* Altura del navbar principal */
+        bottom: 0;
+        padding-top: 1rem;
     }
-    .admin-sidebar h2 {
-        margin-bottom: 1rem;
-        color: #fff;
-    }
-    .admin-sidebar ul {
-        list-style: none;
-    }
-    .admin-sidebar li {
-        margin-bottom: 0.5rem;
-    }
-    .admin-sidebar a {
-        color: #fff;
-        text-decoration: none;
+    .admin-nav .admin-nav-link {
         display: block;
-        padding: 0.5rem;
-        border-radius: 4px;
+        padding: 0.75rem 1.5rem;
+        color: #adb5bd;
+        text-decoration: none;
+        transition: background-color 0.2s, color 0.2s;
     }
-    .admin-sidebar a:hover {
-        background-color: #333;
+    .admin-nav .admin-nav-link:hover, .admin-nav .admin-nav-link.active {
+        background-color: #495057;
+        color: white;
     }
     .admin-content {
-        background-color: #fff;
-        border-radius: 8px;
-        padding: 1rem;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        margin-left: 250px;
+        padding: 2rem;
+        width: calc(100% - 250px);
     }
     .admin-header {
+        border-bottom: 1px solid #dee2e6;
+        padding-bottom: 1rem;
+        margin-bottom: 2rem;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 2rem;
     }
-    .btn {
-        display: inline-block;
-        background-color: #000;
-        color: #fff;
-        padding: 0.5rem 1rem;
-        border-radius: 4px;
-        text-decoration: none;
-        border: none;
-        cursor: pointer;
+    .admin-card {
+        background-color: white;
+        border-radius: 0.5rem;
+        padding: 1.5rem;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        margin-bottom: 1.5rem;
     }
-    .btn:hover {
-        background-color: #333;
-    }
-    .btn-danger {
-        background-color: #ff0000;
-    }
-    .btn-danger:hover {
-        background-color: #cc0000;
-    }
-    .tabla {
+    .admin-table {
         width: 100%;
-        border-collapse: collapse;
     }
-    .tabla th, .tabla td {
-        border: 1px solid #ddd;
-        padding: 0.5rem;
-        text-align: left;
+    .admin-table th, .admin-table td {
+        vertical-align: middle;
     }
-    .tabla th {
-        background-color: #f2f2f2;
-    }
-    .acciones {
-        display: flex;
-        gap: 0.5rem;
+    .admin-table img {
+        max-width: 60px;
+        height: auto;
+        border-radius: 0.25rem;
     }
 </style>
+{% endblock %}
 
-<div class="admin-container">
+{% block content %}
+<div class="admin-main">
+    <!-- Sidebar -->
     <div class="admin-sidebar">
-        <h2>Panel de Admin</h2>
-        <ul>
-            <li><a href="{% url 'admin_panel' %}">Dashboard</a></li>
-            <li><a href="{% url 'admin_productos' %}">Productos</a></li>
-            <li><a href="{% url 'admin_categorias' %}">Categorías</a></li>
-            <li><a href="{% url 'admin_ordenes' %}">Órdenes</a></li>
-            <li><a href="{% url 'admin_usuarios' %}">Usuarios</a></li>
-        </ul>
+        <nav class="admin-nav flex-column">
+            <a href="{% url 'admin_panel' %}" class="admin-nav-link">Dashboard</a>
+            <a href="{% url 'admin_productos' %}" class="admin-nav-link">Productos</a>
+            <a href="{% url 'admin_categorias' %}" class="admin-nav-link">Categorías</a>
+            <a href="{% url 'admin_ordenes' %}" class="admin-nav-link">Órdenes</a>
+            <a href="{% url 'admin_usuarios' %}" class="admin-nav-link">Usuarios</a>
+        </nav>
     </div>
     
-    <div class="admin-content">
+    <!-- Contenido Principal -->
+    <main class="admin-content">
+        <!-- Título de la página -->
+        <div class="admin-header">
+            <div>
+                <h2 class="h3 mb-1">{% block page_title %}{% endblock %}</h2>
+                <p class="lead text-muted mb-0">{% block page_subtitle %}{% endblock %}</p>
+            </div>
+            <div>
+                {% block page_actions %}{% endblock %}
+            </div>
+        </div>
+        
+        <!-- Mensajes de Django -->
+        {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        {% endif %}
+        
+        <!-- Bloque para el contenido específico de cada página -->
         {% block admin_content %}
-        <h1>Bienvenido al Panel de Administración</h1>
-        <p>Selecciona una opción del menú para gestionar el sitio.</p>
         {% endblock %}
-    </div>
+    </main>
 </div>
 {% endblock %}

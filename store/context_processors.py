@@ -1,4 +1,8 @@
 def carrito_context(request):
+    """Context processor para mostrar la cantidad del carrito en todas las páginas"""
     carrito = request.session.get('carrito', {})
-    cantidad_total = sum(carrito.values())
-    return {'carrito_cantidad': cantidad_total}
+    carrito_count = sum(carrito.values())
+    
+    return {
+        'carrito_count': carrito_count,
+    }

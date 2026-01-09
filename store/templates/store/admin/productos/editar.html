@@ -1,0 +1,25 @@
+{% extends 'store/admin/base_admin.html' %}
+
+{% block page_title %}Editar Producto{% endblock %}
+{% block page_subtitle %}Modifica la información de "{{ producto.nombre }}"{% endblock %}
+
+{% block admin_content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="admin-card">
+            <h4>Información del Producto</h4>
+            <hr>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <div class="mt-4 text-end">
+                    <a href="{% url 'admin_productos' %}" class="btn btn-outline-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

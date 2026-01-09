@@ -1,0 +1,44 @@
+{% extends 'store/admin/base_admin.html' %}
+
+{% block page_title %}Categorías{% endblock %}
+{% block page_subtitle %}Gestión de las categorías de productos{% endblock %}
+
+{% block page_actions %}
+<a href="{% url 'crear_categoria' %}" class="btn btn-primary">
+    <i class="fas fa-plus me-2"></i>Nueva Categoría
+</a>
+{% endblock %}
+
+{% block admin_content %}
+<div class="admin-card">
+    <div class="table-responsive">
+        <table class="table admin-table mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for categoria in categorias %}
+                <tr>
+                    <td>{{ categoria.id }}</td>
+                    <td>{{ categoria.nombre }}</td>
+                    <td>{{ categoria.descripcion|truncatewords:15 }}</td>
+                    <td>
+                        <a href="{% url 'editar_categoria' categoria.id %}" class="btn btn-sm btn-outline-primary">Editar</a>
+                        <a href="{% url 'eliminar_categoria' categoria.id %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center py-4">No hay categorías registradas.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'store/admin/base.html' %}
+
+{% block page_title %}Dashboard{% endblock %}
+{% block page_subtitle %}Resumen y estadísticas de la tienda{% endblock %}
+
+{% block page_actions %}
+<a href="{% url 'crear_producto' %}" class="btn btn-success">
+    <i class="bi bi-plus-circle me-2"></i> Nuevo Producto
+</a>
+{% endblock %}
+
+{% block admin_content %}
+<!-- Estadísticas -->
+<div class="admin-card">
+    <h3>Estadísticas Generales</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+        <div class="stat-card">
+            <div style="font-size: 2.5rem; color: #3498db; margin-bottom: 0.5rem;">{{ stats.total_productos }}</div>
+            <div style="color: #7f8c8d;">Productos</div>
+        </div>
+        
+        <div class="stat-card">
+            <div style="font-size: 2.5rem; color: #2ecc71; margin-bottom: 0.5rem;">{{ stats.total_categorias }}</div>
+            <div style="color: #7f8c8d;">Categorías</div>
+        </div>
+        
+        <div class="stat-card">
+            <div style="font-size: 2.5rem; color: #9b59b6; margin-bottom: 0.5rem;">{{ stats.total_ordenes }}</div>
+            <div style="color: #7f8c8d;">Órdenes</div>
+        </div>
+        
+        <div class="stat-card">
+            <div style="font-size: 2.5rem; color: #e74c3c; margin-bottom: 0.5rem;">{{ stats.total_usuarios }}</div>
+            <div style="color: #7f8c8d;">Usuarios</div>
+        </div>
+    </div>
+</div>
+
+<!-- Alertas -->
+<div class="admin-card">
+    <h3>Alertas</h3>
+    {% if stats.ordenes_pendientes > 0 %}
+    <div style="background: #fff3cd; padding: 1rem; border-radius: 5px; margin-bottom: 1rem;">
+        <i class="bi bi-exclamation-triangle" style="color: #856404;"></i>
+        Tienes <strong>{{ stats.ordenes_pendientes }}</strong> órdenes pendientes
+        <a href="{% url 'admin_ordenes' %}" class="btn btn-sm btn-warning float-end">Ver Órdenes</a>
+    </div>
+    {% endif %}
+    
+    {% if stats.productos_bajo_stock > 0 %}
+    <div style="background: #f8d7da; padding: 1rem; border-radius: 5px;">
+        <i class="bi bi-exclamation-circle" style="color: #721c24;"></i>
+        Hay <strong>{{ stats.productos_bajo_stock }}</strong> productos con stock bajo
+        <a href="{% url 'admin_productos' %}" class="btn btn-sm btn-danger float-end">Ver Productos</a>
+    </div>
+    {% endif %}
+    
+    {% if stats.ordenes_pendientes == 0 and stats.productos_bajo_stock == 0 %}
+    <p style="color: #28a745;">✅ Todo está en orden. No hay alertas.</p>
+    {% endif %}
+</div>
+
+<!-- Acciones Rápidas -->
+<div class="admin-card">
+    <h3>Acciones Rápidas</h3>
+    <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+        <a href="{% url 'crear_producto' %}" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-2"></i> Nuevo Producto
+        </a>
+        
+        <a href="{% url 'crear_categoria' %}" class="btn btn-success">
+            <i class="bi bi-tag me-2"></i> Nueva Categoría
+        </a>
+        
+        <a href="{% url 'admin_ordenes' %}" class="btn btn-warning">
+            <i class="bi bi-receipt me-2"></i> Ver Órdenes
+        </a>
+        
+        <a href="{% url 'admin_usuarios' %}" class="btn btn-info">
+            <i class="bi bi-people me-2"></i> Ver Usuarios
+        </a>
+    </div>
+</div>
+{% endblock %}

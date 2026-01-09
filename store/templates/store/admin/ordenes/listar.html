@@ -1,0 +1,57 @@
+{% extends 'store/admin/base_admin.html' %}
+
+{% block page_title %}Órdenes{% endblock %}
+{% block page_subtitle %}Gestión de pedidos y compras de la tienda{% endblock %}
+
+{% block admin_content %}
+<div class="admin-card">
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID de Orden</th>
+                    <th>Cliente</th>
+                    <th>Estado</th>
+                    <th>Total</th>
+                    <th>Fecha</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for orden in ordenes %}
+                <tr>
+                    <td>#{{ orden.id }}</td>
+                    <td>{{ orden.cliente.username }}</td>
+                    <td>
+                        {% if orden.estado == 'Pendiente' %}
+                            <span class="badge bg-warning text-dark">Pendiente</span>
+                        {% elif orden.estado == 'Procesando' %}
+                            <span class="badge bg-info text-dark">Procesando</span>
+                        {% elif orden.estado == 'Enviado' %}
+                            <span class="badge bg-primary">Enviado</span>
+                        {% elif orden.estado == 'Entregado' %}
+                            <span class="badge bg-success">Entregado</span>
+                        {% else %}
+                            <span class="badge bg-secondary">{{ orden.estado }}</span>
+                        {% endif %}
+                    </td>
+                    <td>${{ orden.total|floatformat:2 }}</td>
+                    <td>{{ orden.fecha|date:"d/m/Y H:i" }}</td>
+                    <td>
+                        <a href="{% url 'admin_detalles_orden' orden.id %}" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-eye"></i> Ver Detalles
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center py-5">
+                        No hay órdenes registradas todavía.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

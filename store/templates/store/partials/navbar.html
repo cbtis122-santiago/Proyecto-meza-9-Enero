@@ -6,12 +6,39 @@
             <li><a href="{% url 'tienda' %}">Tienda</a></li>
             <li><a href="{% url 'sobre_nosotros' %}">Sobre Nosotros</a></li>
             <li><a href="{% url 'contacto' %}">Contacto</a></li>
+            
             {% if user.is_authenticated %}
                 <li><a href="{% url 'logout' %}">Cerrar Sesión</a></li>
-                <li><a href="{% url 'carrito' %}">Carrito ({{ carrito_cantidad }})</a></li>
+                
                 {% if user.is_staff %}
-                <li><a href="{% url 'admin_panel' %}">Admin</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownAdmin" role="button" 
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-gear me-1"></i> Administrar
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdownAdmin">
+                        <li><a class="dropdown-item" href="{% url 'admin_dashboard' %}">
+                            <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="{% url 'admin_productos' %}">
+                            <i class="bi bi-box-seam me-2"></i> Productos
+                        </a></li>
+                        <li><a class="dropdown-item" href="{% url 'admin_categorias' %}">
+                            <i class="bi bi-tags me-2"></i> Categorías
+                        </a></li>
+                        <li><a class="dropdown-item" href="{% url 'admin_ordenes' %}">
+                            <i class="bi bi-receipt me-2"></i> Órdenes
+                        </a></li>
+                        <li><a class="dropdown-item" href="{% url 'admin_usuarios' %}">
+                            <i class="bi bi-people me-2"></i> Usuarios
+                        </a></li>
+                    </ul>
+                </li>
                 {% endif %}
+
+                <li><a href="{% url 'carrito' %}">Carrito ({{ carrito_cantidad }})</a></li>
+
             {% else %}
                 <li><a href="{% url 'login' %}">Iniciar Sesión</a></li>
                 <li><a href="{% url 'registro' %}">Registro</a></li>

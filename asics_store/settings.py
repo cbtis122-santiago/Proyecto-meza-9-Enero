@@ -8,7 +8,17 @@ SECRET_KEY = 'django-insecure-clave-secreta-aqui-cambiar-en-produccion'
 
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    '9000-firebase-proyectomeza6-1766027142749.cluster-thle3dudhffpwss7zs5hxaeu2o.cloudworkstations.dev',
+    '9002-firebase-proyectomeza6-1766027142749.cluster-thle3dudhffpwss7zs5hxaeu2o.cloudworkstations.dev',
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://9000-firebase-proyectomeza6-1766027142749.cluster-thle3dudhffpwss7zs5hxaeu2o.cloudworkstations.dev',
+    'https://9002-firebase-proyectomeza6-1766027142749.cluster-thle3dudhffpwss7zs5hxaeu2o.cloudworkstations.dev',
+]
 
 INSTALLED_APPS = [
     'django.contrib.admin',

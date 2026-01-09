@@ -1,0 +1,25 @@
+{% extends 'store/admin/base_admin.html' %}
+
+{% block page_title %}Nueva Categoría{% endblock %}
+{% block page_subtitle %}Agrega una nueva categoría al sistema{% endblock %}
+
+{% block admin_content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="admin-card">
+            <h4>Información de la Categoría</h4>
+            <hr>
+            <form method="POST">
+                {% csrf_token %}
+                
+                {{ form.as_p }}
+                
+                <div class="mt-4 text-end">
+                    <a href="{% url 'admin_categorias' %}" class="btn btn-outline-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-primary">Guardar Categoría</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
